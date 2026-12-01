@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import java.util.Locale
 

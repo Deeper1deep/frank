@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.content.Context
 import android.content.Intent
@@ -8,7 +8,7 @@ import android.os.Environment
 import android.provider.DocumentsContract
 import android.provider.Settings
 import android.widget.Toast
-import com.ezoo.download.engine.Engine
+import com.deeper.download.engine.Engine
 import org.json.JSONObject
 import java.io.File
 
@@ -70,7 +70,7 @@ object Folders {
     private fun writable(path: String): Boolean = try {
         val dir = File(path)
         dir.mkdirs()
-        val test = File(dir, ".ezoo-${System.nanoTime()}")
+        val test = File(dir, ".deeper-${System.nanoTime()}")
         val ok = test.createNewFile()
         test.delete()
         ok
@@ -78,7 +78,7 @@ object Folders {
         false
     }
 
-    /** A path as the user reads it: "الذاكرة / Download / Ezoo". */
+    /** A path as the user reads it: "الذاكرة / Download / deeper". */
     @Suppress("DEPRECATION")
     fun show(path: String): String {
         val main = Environment.getExternalStorageDirectory().path
