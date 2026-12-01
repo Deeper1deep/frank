@@ -1,9 +1,9 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.content.Context
 import com.chaquo.python.PyException
 import com.chaquo.python.Python
-import com.ezoo.download.engine.Engine
+import com.deeper.download.engine.Engine
 import org.json.JSONObject
 import java.io.File
 
@@ -34,7 +34,7 @@ object Video {
     /** The qualities of a page. Slow (seconds): never on the main thread. */
     fun look(ctx: Context, page: String): Result<VideoPage> = try {
         val cache = File(ctx.cacheDir, "yt-dlp").apply { mkdirs() }
-        val json = Python.getInstance().getModule("ezoo_video").callAttr("info", page, cache.absolutePath).toString()
+        val json = Python.getInstance().getModule("deeper_video").callAttr("info", page, cache.absolutePath).toString()
         val o = JSONObject(Engine.videoOptions(page, json))
         if (o.has("error")) {
             Result.failure(Exception(o.getString("error")))
@@ -58,7 +58,7 @@ object Video {
     }
 
     fun ytdlpVersion(): String = try {
-        Python.getInstance().getModule("ezoo_video").callAttr("version").toString()
+        Python.getInstance().getModule("deeper_video").callAttr("version").toString()
     } catch (_: Exception) {
         "?"
     }

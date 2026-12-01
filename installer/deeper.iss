@@ -1,13 +1,13 @@
-﻿; Ezoo Download — Windows installer (Inno Setup 6)
-; Built automatically by BUILD.bat -> dist\EzooDownload-Setup.exe
+﻿; deeper Download — Windows installer (Inno Setup 6)
+; Built automatically by BUILD.bat -> dist\deeperDownload-Setup.exe
 ;
 ; Installs for the current user (no admin needed) into
-;   %LOCALAPPDATA%\Programs\Ezoo Download
+;   %LOCALAPPDATA%\Programs\deeper Download
 ; so yt-dlp can update itself. Adds a Start Menu folder, an optional desktop
 ; shortcut, "start with Windows", and a normal uninstaller.
 
-#define MyAppName "Ezoo Download"
-#define MyAppExe "EzooDownload.exe"
+#define MyAppName "deeper Download"
+#define MyAppExe "deeperDownload.exe"
 ; BUILD.bat passes the version of Cargo.toml: /DMyAppVersion=1.0.1
 ; the files that go into the setup (gathered by BUILD.bat / the CI)
 #ifndef Stage
@@ -23,7 +23,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
 AppPublisher=Ahmed Ezzat
-DefaultDirName={localappdata}\Programs\Ezoo Download
+DefaultDirName={localappdata}\Programs\deeper Download
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -32,11 +32,11 @@ OutputDir=..\dist
 ; the build for Windows 7 / 8 / 8.1 (tools/legacy): one 32-bit program for
 ; 32- and 64-bit Windows. Same program (same AppId, same folder): Windows 10
 ; or 11 put on later is updated to the build for them by the program
-OutputBaseFilename=EzooDownload-Setup-Windows-7-8-8.1
+OutputBaseFilename=deeperDownload-Setup-Windows-7-8-8.1
 MinVersion=6.1sp1
 #else
-OutputBaseFilename=EzooDownload-Setup
-; Windows 10 / 11 (Windows 7 / 8 / 8.1 have EzooDownload-Setup-Windows-7-8-8.1.exe)
+OutputBaseFilename=deeperDownload-Setup
+; Windows 10 / 11 (Windows 7 / 8 / 8.1 have deeperDownload-Setup-Windows-7-8-8.1.exe)
 MinVersion=10.0
 #endif
 #ifndef NoIcon
@@ -44,12 +44,12 @@ SetupIconFile=..\crates\app\icon.ico
 #endif
 UninstallDisplayIcon={app}\{#MyAppExe}
 VersionInfoVersion={#MyAppVersion}
-VersionInfoCompany=Ezoo
-VersionInfoDescription=Ezoo Download Setup
+VersionInfoCompany=deeper
+VersionInfoDescription=deeper Download Setup
 VersionInfoProductName={#MyAppName}
 VersionInfoProductVersion={#MyAppVersion}
 VersionInfoCopyright=Copyright (C) 2026 Ahmed Ezzat
-AppPublisherURL=https://www.youtube.com/@Ezoo-Tech
+AppPublisherURL=https://www.youtube.com/@deeper-Tech
 UninstallDisplayName={#MyAppName}
 Compression=lzma2/max
 SolidCompression=yes
@@ -87,66 +87,66 @@ Name: "tr"; MessagesFile: "compiler:Languages\Turkish.isl"
 en.GroupShortcuts=Shortcuts:
 en.TaskDesktop=Create a desktop shortcut
 en.GroupStartup=Startup:
-en.TaskAutostart=Start Ezoo Download when Windows starts (recommended)
+en.TaskAutostart=Start deeper Download when Windows starts (recommended)
 en.GroupTorrents=Torrents:
-en.TaskTorrents=Make Ezoo Download the main program for torrents (.torrent files and magnet links)
-en.RunNow=Open Ezoo Download now
+en.TaskTorrents=Make deeper Download the main program for torrents (.torrent files and magnet links)
+en.RunNow=Open deeper Download now
 en.SystemFiles=Installing required system files...
 ar.GroupShortcuts=الاختصارات:
 ar.TaskDesktop=إنشاء اختصار على سطح المكتب
 ar.GroupStartup=بدء التشغيل:
-ar.TaskAutostart=تشغيل Ezoo Download مع بدء Windows (مُستحسن)
+ar.TaskAutostart=تشغيل deeper Download مع بدء Windows (مُستحسن)
 ar.GroupTorrents=التورنت:
-ar.TaskTorrents=جعل Ezoo Download البرنامج الرئيسي للتورنت (ملفات ‎.torrent وروابط magnet)
-ar.RunNow=فتح Ezoo Download الآن
+ar.TaskTorrents=جعل deeper Download البرنامج الرئيسي للتورنت (ملفات ‎.torrent وروابط magnet)
+ar.RunNow=فتح deeper Download الآن
 ar.SystemFiles=جارٍ تثبيت ملفات النظام المطلوبة...
 fr.GroupShortcuts=Raccourcis :
 fr.TaskDesktop=Créer un raccourci sur le Bureau
 fr.GroupStartup=Démarrage :
-fr.TaskAutostart=Lancer Ezoo Download au démarrage de Windows (recommandé)
+fr.TaskAutostart=Lancer deeper Download au démarrage de Windows (recommandé)
 fr.GroupTorrents=Torrents :
-fr.TaskTorrents=Faire d'Ezoo Download le programme principal pour les torrents (fichiers .torrent et liens magnet)
-fr.RunNow=Ouvrir Ezoo Download maintenant
+fr.TaskTorrents=Faire d'deeper Download le programme principal pour les torrents (fichiers .torrent et liens magnet)
+fr.RunNow=Ouvrir deeper Download maintenant
 fr.SystemFiles=Installation des fichiers système nécessaires...
 de.GroupShortcuts=Verknüpfungen:
 de.TaskDesktop=Desktop-Verknüpfung erstellen
 de.GroupStartup=Systemstart:
-de.TaskAutostart=Ezoo Download beim Start von Windows starten (empfohlen)
+de.TaskAutostart=deeper Download beim Start von Windows starten (empfohlen)
 de.GroupTorrents=Torrents:
-de.TaskTorrents=Ezoo Download zum Hauptprogramm für Torrents machen (.torrent-Dateien und Magnet-Links)
-de.RunNow=Ezoo Download jetzt öffnen
+de.TaskTorrents=deeper Download zum Hauptprogramm für Torrents machen (.torrent-Dateien und Magnet-Links)
+de.RunNow=deeper Download jetzt öffnen
 de.SystemFiles=Benötigte Systemdateien werden installiert...
 es.GroupShortcuts=Accesos directos:
 es.TaskDesktop=Crear un acceso directo en el escritorio
 es.GroupStartup=Inicio:
-es.TaskAutostart=Iniciar Ezoo Download al iniciar Windows (recomendado)
+es.TaskAutostart=Iniciar deeper Download al iniciar Windows (recomendado)
 es.GroupTorrents=Torrents:
-es.TaskTorrents=Hacer de Ezoo Download el programa principal para torrents (archivos .torrent y enlaces magnet)
-es.RunNow=Abrir Ezoo Download ahora
+es.TaskTorrents=Hacer de deeper Download el programa principal para torrents (archivos .torrent y enlaces magnet)
+es.RunNow=Abrir deeper Download ahora
 es.SystemFiles=Instalando los archivos del sistema necesarios...
 pt.GroupShortcuts=Atalhos:
 pt.TaskDesktop=Criar um atalho na área de trabalho
 pt.GroupStartup=Inicialização:
-pt.TaskAutostart=Iniciar o Ezoo Download com o Windows (recomendado)
+pt.TaskAutostart=Iniciar o deeper Download com o Windows (recomendado)
 pt.GroupTorrents=Torrents:
-pt.TaskTorrents=Tornar o Ezoo Download o programa principal para torrents (arquivos .torrent e links magnet)
-pt.RunNow=Abrir o Ezoo Download agora
+pt.TaskTorrents=Tornar o deeper Download o programa principal para torrents (arquivos .torrent e links magnet)
+pt.RunNow=Abrir o deeper Download agora
 pt.SystemFiles=Instalando os arquivos de sistema necessários...
 ru.GroupShortcuts=Ярлыки:
 ru.TaskDesktop=Создать ярлык на рабочем столе
 ru.GroupStartup=Автозапуск:
-ru.TaskAutostart=Запускать Ezoo Download вместе с Windows (рекомендуется)
+ru.TaskAutostart=Запускать deeper Download вместе с Windows (рекомендуется)
 ru.GroupTorrents=Торренты:
-ru.TaskTorrents=Сделать Ezoo Download основной программой для торрентов (файлы .torrent и magnet-ссылки)
-ru.RunNow=Открыть Ezoo Download сейчас
+ru.TaskTorrents=Сделать deeper Download основной программой для торрентов (файлы .torrent и magnet-ссылки)
+ru.RunNow=Открыть deeper Download сейчас
 ru.SystemFiles=Установка необходимых системных файлов...
 tr.GroupShortcuts=Kısayollar:
 tr.TaskDesktop=Masaüstü kısayolu oluştur
 tr.GroupStartup=Başlangıç:
-tr.TaskAutostart=Ezoo Download'ı Windows ile başlat (önerilir)
+tr.TaskAutostart=deeper Download'ı Windows ile başlat (önerilir)
 tr.GroupTorrents=Torrentler:
-tr.TaskTorrents=Ezoo Download'ı torrentler için ana program yap (.torrent dosyaları ve magnet bağlantıları)
-tr.RunNow=Ezoo Download'ı şimdi aç
+tr.TaskTorrents=deeper Download'ı torrentler için ana program yap (.torrent dosyaları ve magnet bağlantıları)
+tr.RunNow=deeper Download'ı şimdi aç
 tr.SystemFiles=Gerekli sistem dosyaları yükleniyor...
 
 [Tasks]
@@ -157,7 +157,7 @@ Name: "torrents"; Description: "{cm:TaskTorrents}"; GroupDescription: "{cm:Group
 [Files]
 Source: "{#Stage}\{#MyAppExe}"; DestDir: "{app}"; Flags: ignoreversion
 ; the helper the browser starts (the program copies it into its data folder)
-Source: "{#Stage}\ezoo-host.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#Stage}\deeper-host.exe"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#Stage}\THIRD-PARTY-NOTICES.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 Source: "{#Stage}\LICENSE.txt"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 ; the helpers (our own ffmpeg, the official yt-dlp) go into {app}\tools; the
@@ -170,7 +170,7 @@ Source: "{#Stage}\tools\*"; DestDir: "{app}\tools"; Flags: ignoreversion skipifs
 #endif
 Source: "{#Stage}\extension\*"; DestDir: "{app}\extension"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Stage}\extension-firefox\*"; DestDir: "{app}\extension-firefox"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#Stage}\ezoo-download-firefox.xpi"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
+Source: "{#Stage}\deeper-download-firefox.xpi"; DestDir: "{app}"; Flags: ignoreversion skipifsourcedoesntexist
 ; system runtime files, installed only when they are missing (see [Code])
 #ifexist "..\build-cache\redist\vc_redist.x64.exe"
   #define HaveRedist
@@ -191,7 +191,7 @@ Type: filesandordirs; Name: "{app}\extension"
 Type: filesandordirs; Name: "{app}\extension-firefox"
 ; the Firefox add-on of an older version never stays: only this setup's own
 ; one (or none) is there to be added to Firefox
-Type: files; Name: "{app}\ezoo-download-firefox.xpi"
+Type: files; Name: "{app}\deeper-download-firefox.xpi"
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"
@@ -201,39 +201,39 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExe}"; Tasks: deskto
 
 [Registry]
 ; tells the app the installer already decided about "start with Windows"
-Root: HKCU; Subkey: "Software\Ezoo\EzooDownload"; ValueType: string; ValueName: "Installed"; ValueData: "1"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\deeper\deeperDownload"; ValueType: string; ValueName: "Installed"; ValueData: "1"; Flags: uninsdeletekey
 ; the first start of the program takes these (its own settings win later)
-Root: HKCU; Subkey: "Software\Ezoo\EzooDownload"; ValueType: string; ValueName: "Language"; ValueData: "{language}"
-Root: HKCU; Subkey: "Software\Ezoo\EzooDownload"; ValueType: string; ValueName: "Torrents"; ValueData: "1"; Tasks: torrents
-Root: HKCU; Subkey: "Software\Ezoo\EzooDownload"; ValueType: string; ValueName: "Torrents"; ValueData: "0"; Tasks: not torrents
+Root: HKCU; Subkey: "Software\deeper\deeperDownload"; ValueType: string; ValueName: "Language"; ValueData: "{language}"
+Root: HKCU; Subkey: "Software\deeper\deeperDownload"; ValueType: string; ValueName: "Torrents"; ValueData: "1"; Tasks: torrents
+Root: HKCU; Subkey: "Software\deeper\deeperDownload"; ValueType: string; ValueName: "Torrents"; ValueData: "0"; Tasks: not torrents
 ; start in the background (next to the clock) when the user signs in
 ; the choice only: the program itself adds (or not) its "start with Windows"
 ; on its first start, the setup writes nothing that starts with Windows
-Root: HKCU; Subkey: "Software\Ezoo\EzooDownload"; ValueType: string; ValueName: "Autostart"; ValueData: "1"; Tasks: autostart
-Root: HKCU; Subkey: "Software\Ezoo\EzooDownload"; ValueType: string; ValueName: "Autostart"; ValueData: "0"; Tasks: not autostart
+Root: HKCU; Subkey: "Software\deeper\deeperDownload"; ValueType: string; ValueName: "Autostart"; ValueData: "1"; Tasks: autostart
+Root: HKCU; Subkey: "Software\deeper\deeperDownload"; ValueType: string; ValueName: "Autostart"; ValueData: "0"; Tasks: not autostart
 ; removed with the program (the value the program added)
-Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "EzooDownload"; Flags: uninsdeletevalue dontcreatekey
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "deeperDownload"; Flags: uninsdeletevalue dontcreatekey
 ; the browsers' entry for the program's helper (the program fills it in at
-; start): gone again when Ezoo Download is removed
-Root: HKCU; Subkey: "Software\Google\Chrome\NativeMessagingHosts\com.ezoo.download"; ValueType: none; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Chromium\NativeMessagingHosts\com.ezoo.download"; ValueType: none; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Microsoft\Edge\NativeMessagingHosts\com.ezoo.download"; ValueType: none; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.ezoo.download"; ValueType: none; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Mozilla\NativeMessagingHosts\com.ezoo.download"; ValueType: none; Flags: uninsdeletekey
-; "Open Ezoo Download" in the browser add-in (ezoo-download://open). The
+; start): gone again when deeper Download is removed
+Root: HKCU; Subkey: "Software\Google\Chrome\NativeMessagingHosts\com.deeper.download"; ValueType: none; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Chromium\NativeMessagingHosts\com.deeper.download"; ValueType: none; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Microsoft\Edge\NativeMessagingHosts\com.deeper.download"; ValueType: none; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.deeper.download"; ValueType: none; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Mozilla\NativeMessagingHosts\com.deeper.download"; ValueType: none; Flags: uninsdeletekey
+; "Open deeper Download" in the browser add-in (deeper-download://open). The
 ; address given by the browser is never passed to the program.
-Root: HKCU; Subkey: "Software\Classes\ezoo-download"; ValueType: string; ValueName: ""; ValueData: "URL:Ezoo Download"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\ezoo-download"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
-Root: HKCU; Subkey: "Software\Classes\ezoo-download\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExe},0"
-Root: HKCU; Subkey: "Software\Classes\ezoo-download\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExe}"" --from-browser"
+Root: HKCU; Subkey: "Software\Classes\deeper-download"; ValueType: string; ValueName: ""; ValueData: "URL:deeper Download"; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\deeper-download"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
+Root: HKCU; Subkey: "Software\Classes\deeper-download\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExe},0"
+Root: HKCU; Subkey: "Software\Classes\deeper-download\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExe}"" --from-browser"
 
 ; .torrent files and magnet: links (only when chosen while installing).
 ; Windows may still ask once which program to use.
-Root: HKCU; Subkey: "Software\Classes\.torrent\OpenWithProgids"; ValueType: string; ValueName: "EzooDownload.torrent"; ValueData: ""; Flags: uninsdeletevalue; Tasks: torrents
-Root: HKCU; Subkey: "Software\Classes\.torrent"; ValueType: string; ValueName: ""; ValueData: "EzooDownload.torrent"; Flags: uninsdeletevalue; Tasks: torrents
-Root: HKCU; Subkey: "Software\Classes\EzooDownload.torrent"; ValueType: string; ValueName: ""; ValueData: "Torrent file"; Flags: uninsdeletekey; Tasks: torrents
-Root: HKCU; Subkey: "Software\Classes\EzooDownload.torrent\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExe},0"; Tasks: torrents
-Root: HKCU; Subkey: "Software\Classes\EzooDownload.torrent\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExe}"" ""%1"""; Tasks: torrents
+Root: HKCU; Subkey: "Software\Classes\.torrent\OpenWithProgids"; ValueType: string; ValueName: "deeperDownload.torrent"; ValueData: ""; Flags: uninsdeletevalue; Tasks: torrents
+Root: HKCU; Subkey: "Software\Classes\.torrent"; ValueType: string; ValueName: ""; ValueData: "deeperDownload.torrent"; Flags: uninsdeletevalue; Tasks: torrents
+Root: HKCU; Subkey: "Software\Classes\deeperDownload.torrent"; ValueType: string; ValueName: ""; ValueData: "Torrent file"; Flags: uninsdeletekey; Tasks: torrents
+Root: HKCU; Subkey: "Software\Classes\deeperDownload.torrent\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExe},0"; Tasks: torrents
+Root: HKCU; Subkey: "Software\Classes\deeperDownload.torrent\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#MyAppExe}"" ""%1"""; Tasks: torrents
 Root: HKCU; Subkey: "Software\Classes\magnet"; ValueType: string; ValueName: ""; ValueData: "URL:Magnet link"; Flags: uninsdeletekey; Tasks: torrents
 Root: HKCU; Subkey: "Software\Classes\magnet"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Tasks: torrents
 Root: HKCU; Subkey: "Software\Classes\magnet\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#MyAppExe},0"; Tasks: torrents
@@ -251,7 +251,7 @@ Filename: "{app}\{#MyAppExe}"; Flags: nowait; Check: IsAutoUpdate
 Type: filesandordirs; Name: "{app}\extension"
 Type: filesandordirs; Name: "{app}\extension-firefox"
 Type: filesandordirs; Name: "{app}\tools"
-Type: filesandordirs; Name: "{userappdata}\Ezoo\EzooDownload\data\host"
+Type: filesandordirs; Name: "{userappdata}\deeper\deeperDownload\data\host"
 
 [Code]
 { Windows 7 (seen on a 32-bit Windows 7): code of Windows or of a display
@@ -330,10 +330,10 @@ begin
   end;
 end;
 
-{ true while EzooDownload.exe still runs (it keeps this mark while open) }
+{ true while deeperDownload.exe still runs (it keeps this mark while open) }
 function AppRunning: Boolean;
 begin
-  Result := CheckForMutexes('EzooDownload.Running');
+  Result := CheckForMutexes('deeperDownload.Running');
 end;
 
 { ask the open program to close by itself: it saves the list and the

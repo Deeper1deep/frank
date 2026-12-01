@@ -6,8 +6,8 @@ mod imp {
     use crate::winreg;
 
     const KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
-    const NAME: &str = "EzooDownload";
-    const OURS: &str = r"HKCU\Software\Ezoo\EzooDownload";
+    const NAME: &str = "deeperDownload";
+    const OURS: &str = r"HKCU\Software\deeper\deeperDownload";
 
     pub fn is_enabled() -> bool {
         winreg::exists(KEY, Some(NAME))

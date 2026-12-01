@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Ezoo Download",
+  "name": "deeper Download",
   "version": "1.0.13",
-  "description": "Ezoo Download extension.",
+  "description": "deeper Download extension.",
   "permissions": [
     "downloads",
     "cookies",
@@ -19,7 +19,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Ezoo Download",
+    "default_title": "deeper Download",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

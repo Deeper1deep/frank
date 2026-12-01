@@ -137,12 +137,12 @@ fn limit_for(s: &Settings, idle: Option<u64>) -> u64 {
 }
 
 /// Default place for settings.json and downloads.json
-/// (%APPDATA%\Ezoo\EzooDownload\data on Windows). The list and settings of
+/// (%APPDATA%\deeper\deeperDownload\data on Windows). The list and settings of
 /// the earlier "SwiftGet" name are carried over the first time.
 pub fn default_data_dir() -> PathBuf {
-    let dir = directories::ProjectDirs::from("com", "Ezoo", "EzooDownload")
+    let dir = directories::ProjectDirs::from("com", "deeper", "deeperDownload")
         .map(|p| p.data_dir().to_path_buf())
-        .unwrap_or_else(|| PathBuf::from("ezoo-data"));
+        .unwrap_or_else(|| PathBuf::from("deeper-data"));
     if !dir.exists() {
         if let Some(old) = directories::ProjectDirs::from("com", "SwiftGet", "SwiftGet").map(|p| p.data_dir().to_path_buf()) {
             if old.exists() {
@@ -515,7 +515,7 @@ impl Manager {
         let mut rec = rec;
         if early {
             // parts get a fixed name in a fixed folder: name and folder can still change
-            rec.work_stem = Some(format!(".ezoo-{id}"));
+            rec.work_stem = Some(format!(".deeper-{id}"));
             if rec.temp_dir.is_none() {
                 rec.temp_dir = Some(rec.save_dir.clone());
             }
@@ -764,7 +764,7 @@ impl Manager {
             // another drive: a copy under a passing name first, then the real
             // name, and only then the old file goes
             let tmp = new_path.with_file_name(format!(
-                ".{}.ezoo-move",
+                ".{}.deeper-move",
                 new_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default()
             ));
             let copied = std::fs::copy(&from, &tmp).and_then(|n| {
@@ -3516,7 +3516,7 @@ mod media_tests {
 
     #[test]
     fn empty_parts_of_a_packed_file_are_found() {
-        let dir = std::env::temp_dir().join(format!("ezoo-holes-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("deeper-holes-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let p = dir.join("a.rar.sgpart");
         let mut data: Vec<u8> = (0..3_000_000u32).map(|i| (i.wrapping_mul(2654435761) >> 13) as u8 | 1).collect();
@@ -3538,7 +3538,7 @@ mod media_tests {
 
     #[test]
     fn a_page_is_not_a_video() {
-        let dir = std::env::temp_dir().join(format!("ezoo-notmedia-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("deeper-notmedia-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let p = dir.join("x.sgpart");
         std::fs::write(&p, b"<!DOCTYPE html><html><body>no</body></html>").unwrap();

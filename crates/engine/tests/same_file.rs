@@ -137,7 +137,7 @@ fn shared() -> Arc<Shared> {
 }
 
 fn temp(name: &str, port: u16) -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join(format!("ezoo-same-{name}-{port}"));
+    let dir = std::env::temp_dir().join(format!("deeper-same-{name}-{port}"));
     std::fs::create_dir_all(&dir).unwrap();
     dir.join("f.part")
 }
@@ -330,7 +330,7 @@ async fn the_checksum_is_checked_and_nothing_is_replaced() {
     let data = Arc::new(b"abc".repeat(100_000));
     let d = data.clone();
     let port = serve(Arc::new(move |a: &Asked| ranged(&d, a, None))).await;
-    let root = std::env::temp_dir().join(format!("ezoo-sum-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-sum-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let dir = root.join("out");
     std::fs::create_dir_all(&dir).unwrap();

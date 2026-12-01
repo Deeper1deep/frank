@@ -332,7 +332,7 @@ mod tests {
 
     #[test]
     fn a_file_is_checked() {
-        let p = std::env::temp_dir().join(format!("ezoo-sum-{}", std::process::id()));
+        let p = std::env::temp_dir().join(format!("deeper-sum-{}", std::process::id()));
         std::fs::write(&p, b"abc").unwrap();
         let right = Expected::parse("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad").unwrap();
         assert!(matches(&p, &right, &|_| {}, &|| false).unwrap());

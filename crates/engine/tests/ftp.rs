@@ -134,7 +134,7 @@ async fn a_file_comes_in_parts_and_goes_on_after_a_pause() {
         assert_eq!(look.size, Some(s.data.len() as u64));
         assert!(look.rest);
         assert!(look.modified.is_some());
-        let dir = std::env::temp_dir().join(format!("ezoo-ftp-{port}"));
+        let dir = std::env::temp_dir().join(format!("deeper-ftp-{port}"));
         std::fs::create_dir_all(&dir).unwrap();
         let part = dir.join("f.part");
         let job = FtpJob {
@@ -183,7 +183,7 @@ async fn a_wrong_login_and_a_missing_file_are_told() {
 async fn an_ftp_download_from_the_list() {
     let s = server(false);
     let port = serve(s.clone()).await;
-    let root = std::env::temp_dir().join(format!("ezoo-ftp-list-{port}"));
+    let root = std::env::temp_dir().join(format!("deeper-ftp-list-{port}"));
     let _ = std::fs::remove_dir_all(&root);
     let dir = root.join("out");
     let mgr = swiftget_engine::Manager::new(tokio::runtime::Handle::current(), root.join("app")).unwrap();

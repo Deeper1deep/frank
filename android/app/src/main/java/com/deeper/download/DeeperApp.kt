@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.app.Application
 import android.app.NotificationChannel
@@ -8,10 +8,10 @@ import android.os.Build
 import android.os.Environment
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
-import com.ezoo.download.engine.Engine
+import com.deeper.download.engine.Engine
 import java.io.File
 
-class EzooApp : Application() {
+class DeeperApp : Application() {
     override fun onCreate() {
         super.onCreate()
         // the app's language (the phone's, or the one picked in the settings)
@@ -55,10 +55,10 @@ class EzooApp : Application() {
         var engineError: String? = null
             private set
 
-        /** Download/Ezoo: each kind of file in its folder (Video, Music, ...). */
+        /** Download/deeper: each kind of file in its folder (Video, Music, ...). */
         @Suppress("DEPRECATION")
         fun downloadRoot(): File =
-            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "Ezoo")
+            File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "deeper")
 
         /** The download service runs while something downloads. */
         fun kick(ctx: Context) = DownloadService.start(ctx)

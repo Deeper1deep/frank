@@ -12,7 +12,7 @@ fn main() {
     slint_build::compile_with_config("ui/app.slint", config).expect("Slint UI failed to compile");
 
     // Icon, full version information and a standard manifest for
-    // EzooDownload.exe. Antivirus programs trust a program more when it says
+    // deeperDownload.exe. Antivirus programs trust a program more when it says
     // clearly who made it, what it is and that it runs without admin rights.
     // the program being built is for Windows (also when built on Linux
     // for Windows 7, tools/legacy)
@@ -20,19 +20,19 @@ fn main() {
         let version = env!("CARGO_PKG_VERSION");
         let mut res = winresource::WindowsResource::new();
         res.set_icon("icon.ico");
-        res.set("ProductName", "Ezoo Download");
-        res.set("FileDescription", "Ezoo Download");
-        res.set("CompanyName", "Ezoo");
+        res.set("ProductName", "deeper Download");
+        res.set("FileDescription", "deeper Download");
+        res.set("CompanyName", "deeper");
         res.set("LegalCopyright", "Copyright (C) 2026 Ahmed Ezzat");
-        res.set("OriginalFilename", "EzooDownload.exe");
-        res.set("InternalName", "EzooDownload");
+        res.set("OriginalFilename", "deeperDownload.exe");
+        res.set("InternalName", "deeperDownload");
         res.set("ProductVersion", version);
         res.set("FileVersion", version);
         res.set_manifest(
             r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
-  <assemblyIdentity type="win32" name="Ezoo.EzooDownload" version="1.0.0.0" processorArchitecture="*"/>
-  <description>Ezoo Download - download manager</description>
+  <assemblyIdentity type="win32" name="deeper.deeperDownload" version="1.0.0.0" processorArchitecture="*"/>
+  <description>deeper Download - download manager</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>
       <requestedPrivileges>

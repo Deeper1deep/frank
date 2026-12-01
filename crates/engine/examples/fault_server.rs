@@ -1,4 +1,4 @@
-//! A web server that goes wrong on purpose, to try Ezoo Download against it:
+//! A web server that goes wrong on purpose, to try deeper Download against it:
 //!
 //! cargo run -p swiftget-engine --example fault_server -- [what...]
 //!   cut      every answer is cut after 200 KB (the first 20)

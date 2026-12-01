@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.content.Context
 import androidx.compose.runtime.getValue

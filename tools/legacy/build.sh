@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Ezoo Download for Windows 7 / 8 / 8.1 (32- and 64-bit): one 32-bit program
+# deeper Download for Windows 7 / 8 / 8.1 (32- and 64-bit): one 32-bit program
 # built from the same code as the Windows 10 / 11 build, on Linux (Ubuntu
 # 24.04, as GitHub's runners), with MinGW.
 #
 #   tools/legacy/build.sh <stage dir> [ffmpeg dir]
 #
-# <stage dir> gets what the setup holds (installer/ezoo.iss /DLegacy):
-#   EzooDownload.exe, ezoo-host.exe, extension\, extension-firefox\,
+# <stage dir> gets what the setup holds (installer/deeper.iss /DLegacy):
+#   deeperDownload.exe, deeper-host.exe, extension\, extension-firefox\,
 #   tools\python\ (Python 3.13 for Windows 7+ with yt-dlp's helpers),
 #   tools\yt-dlp.pyz (yt-dlp's Python build) and, when [ffmpeg dir] is
 #   given, the 32-bit ffmpeg built by tools/ffmpeg/build.sh with LEGACY=1.
@@ -82,11 +82,11 @@ if [ -n "$SUM" ] && [ ! -f "$LIBS/libwindows.0.48.5.a" ]; then
   cp "$WORK/windows_i686_gnu-0.48.5/lib/libwindows.0.48.5.a" "$LIBS/"
 fi
 
-echo "== Ezoo Download ($TARGET)"
+echo "== deeper Download ($TARGET)"
 # the program fetches this very ffmpeg again (ffmpeg-legacy.exe of the
 # release) only when its SHA-256 is this one
 if [ -n "$FFMPEG_DIR" ]; then
-  export EZOO_FFMPEG_SHA256=$(sha256sum "$FFMPEG_DIR/ffmpeg.exe" | cut -d' ' -f1)
+  export deeper_FFMPEG_SHA256=$(sha256sum "$FFMPEG_DIR/ffmpeg.exe" | cut -d' ' -f1)
 fi
 export CROSS_COMPILE=i686-w64-mingw32-
 export CC_i686_win7_windows_gnu=i686-w64-mingw32-gcc CXX_i686_win7_windows_gnu=i686-w64-mingw32-g++ AR_i686_win7_windows_gnu=i686-w64-mingw32-ar
@@ -95,12 +95,12 @@ export CC_i686_win7_windows_gnu=i686-w64-mingw32-gcc CXX_i686_win7_windows_gnu=i
 i686-w64-mingw32-gcc -O2 -Wall -D_WIN32_WINNT=0x0601 -c "$ROOT/tools/legacy/win7thunks.c" -o "$WORK/win7thunks.o"
 export CARGO_TARGET_I686_WIN7_WINDOWS_GNU_RUSTFLAGS="-C link-args=-static-libgcc -C link-args=-static -L native=$LIBS -Z pre-link-arg=$WORK/win7thunks.o"
 (cd "$ROOT" && RUSTC_BOOTSTRAP=1 cargo build --release --locked -Zbuild-std --target $TARGET \
-  -p swiftget -p ezoo-host --features swiftget/legacy)
+  -p swiftget -p deeper-host --features swiftget/legacy)
 OUT="$ROOT/target/$TARGET/release"
-cp "$OUT/EzooDownload.exe" "$OUT/ezoo-host.exe" "$STAGE/"
+cp "$OUT/deeperDownload.exe" "$OUT/deeper-host.exe" "$STAGE/"
 
 echo "== Windows 7 check (nothing newer than Windows 7 is asked of Windows)"
-python3 "$ROOT/tools/legacy/win7check.py" "$STAGE/EzooDownload.exe" "$STAGE/ezoo-host.exe"
+python3 "$ROOT/tools/legacy/win7check.py" "$STAGE/deeperDownload.exe" "$STAGE/deeper-host.exe"
 
 echo "== Python and yt-dlp"
 mkdir -p "$STAGE/tools"

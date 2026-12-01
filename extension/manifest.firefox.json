@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Ezoo Download",
+  "name": "deeper Download",
   "version": "1.0.13",
-  "description": "Ezoo Download extension.",
+  "description": "deeper Download extension.",
   "permissions": [
     "downloads",
     "cookies",
@@ -25,7 +25,7 @@
     ]
   },
   "action": {
-    "default_title": "Ezoo Download",
+    "default_title": "deeper Download",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",
@@ -71,9 +71,9 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "ezoo-download@ezoo-tech.com",
+      "id": "deeper-download@deeper-tech.com",
       "strict_min_version": "115.0",
-      "update_url": "https://github.com/AhmedEzo686/ezoo-download/releases/latest/download/firefox-updates.json",
+      "update_url": "https://github.com/AhmedEzo686/deeper-download/releases/latest/download/firefox-updates.json",
       "data_collection_permissions": {
         "required": [
           "none"

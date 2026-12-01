@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.Manifest
 import android.content.ClipboardManager
@@ -70,8 +70,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.ezoo.download.engine.Download
-import com.ezoo.download.engine.Engine
+import com.deeper.download.engine.Download
+import com.deeper.download.engine.Engine
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
@@ -122,7 +122,7 @@ class MainActivity : ComponentActivity() {
         askWhatIsNeeded()
         shared = linkOf(intent)
         setContent {
-            EzooTheme {
+            deeperTheme {
                 Shell(shared = shared, onSharedTaken = { shared = null })
             }
         }
@@ -225,7 +225,7 @@ private fun Shell(shared: String?, onSharedTaken: () -> Unit) {
             onSharedTaken()
         }
     }
-    EzooApp.engineError?.let { err ->
+    deeperApp.engineError?.let { err ->
         LaunchedEffect(err) {
             Toast.makeText(ctx, L.t("engine_error", err), Toast.LENGTH_LONG).show()
         }
@@ -637,7 +637,7 @@ private fun SettingsScreen(onShield: () -> Unit, onAbout: () -> Unit) {
             Box(Modifier.clickable { Folders.pick(ctx) { save(dir = it) } }) {
                 SettingCard("📁", L.t("save_folder_tap"), Folders.show(st.optString("dir")))
             }
-            val default = EzooApp.downloadRoot().path
+            val default = deeperApp.downloadRoot().path
             if (st.optString("dir") != default) {
                 Text(
                     L.t("default_folder"),

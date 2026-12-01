@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
@@ -11,7 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import com.ezoo.download.engine.Engine
+import com.deeper.download.engine.Engine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -25,7 +25,7 @@ import java.io.File
 /**
  * The app updates itself, like the Windows program (updates can't be
  * turned off): it looks for a newer version when it starts and every few
- * hours, downloads it (signed by Ezoo Download, checked by its SHA-256) and
+ * hours, downloads it (signed by deeper Download, checked by its SHA-256) and
  * installs it. Android asks the user to allow it the first time; on Android
  * 12 and newer the later updates install by themselves.
  */
@@ -135,7 +135,7 @@ object Updater {
                     params.setSize(f.length())
                     val id = pi.createSession(params)
                     pi.openSession(id).use { s ->
-                        s.openWrite("ezoo.apk", 0, f.length()).use { out ->
+                        s.openWrite("deeper.apk", 0, f.length()).use { out ->
                             f.inputStream().use { it.copyTo(out, 1 shl 16) }
                             s.fsync(out)
                         }
@@ -174,7 +174,7 @@ object Updater {
                     ctx, 8, confirm,
                     PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0),
                 )
-                val n = NotificationCompat.Builder(ctx, EzooApp.CH_DONE)
+                val n = NotificationCompat.Builder(ctx, deeperApp.CH_DONE)
                     .setSmallIcon(R.drawable.ic_notify)
                     .setContentTitle(L.t("n_upd_title"))
                     .setContentText(L.t("n_upd_text", version))

@@ -1,18 +1,18 @@
-// Ezoo Download: before the page's own scripts (document_start).
+// deeper Download: before the page's own scripts (document_start).
 // Some players (Google Drive's) take every press inside their area for
 // themselves, before anything under it hears it: a click on the "Download
 // this video" button played the video or made it full screen, and the
-// button never opened. Presses on Ezoo Download's own buttons are kept from
+// button never opened. Presses on deeper Download's own buttons are kept from
 // the page here (this runs first) and given to the buttons only.
 (() => {
-  if (globalThis.__ezooEarly) return;
-  globalThis.__ezooEarly = true;
+  if (globalThis.__deeperEarly) return;
+  globalThis.__deeperEarly = true;
   // host element -> its (closed) shadow root, filled in by content.js
-  const roots = (globalThis.__ezooRoots = globalThis.__ezooRoots || new WeakMap());
+  const roots = (globalThis.__deeperRoots = globalThis.__deeperRoots || new WeakMap());
   const KEEP = ["pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "auxclick", "contextmenu"];
   const GIVE = new Set(["mousedown", "mouseup", "click", "dblclick"]);
   // the copies made here: the buttons take them as the user's own presses
-  const replayed = (globalThis.__ezooReplayed = globalThis.__ezooReplayed || new WeakSet());
+  const replayed = (globalThis.__deeperReplayed = globalThis.__deeperReplayed || new WeakSet());
   const route = (e) => {
     if (replayed.has(e)) return;
     const root = e.target && roots.get(e.target);

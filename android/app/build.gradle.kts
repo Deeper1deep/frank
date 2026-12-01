@@ -6,21 +6,21 @@ plugins {
 }
 
 // the version of the whole program (the workspace's Cargo.toml)
-val ezooVersion: String = Regex("""(?m)^version\s*=\s*"([^"]+)"""")
+val deeperVersion: String = Regex("""(?m)^version\s*=\s*"([^"]+)"""")
     .find(rootProject.file("../Cargo.toml").readText())?.groupValues?.get(1) ?: "0.0.0"
-val ezooCode: Int = ezooVersion.split(".").map { it.toIntOrNull() ?: 0 }
+val deeperCode: Int = deeperVersion.split(".").map { it.toIntOrNull() ?: 0 }
     .let { (it.getOrElse(0) { 0 } * 10000) + (it.getOrElse(1) { 0 } * 100) + it.getOrElse(2) { 0 } }
 
 android {
-    namespace = "com.ezoo.download"
+    namespace = "com.deeper.download"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.ezoo.download"
+        applicationId = "com.deeper.download"
         minSdk = 24
         targetSdk = 35
-        versionCode = ezooCode
-        versionName = ezooVersion
+        versionCode = deeperCode
+        versionName = deeperVersion
         // nearly every phone (arm64) and the older ones (32-bit arm)
         ndk {
             abiFilters += listOf("arm64-v8a", "armeabi-v7a")
@@ -29,24 +29,24 @@ android {
 
     // test builds: the same key every build (the CI keeps it), so each
     // new test APK installs over the last one
-    val testKey = System.getenv("EZOO_TEST_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
+    val testKey = System.getenv("deeper_TEST_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
     // the official key (the repository's secrets; never in the repository):
     // every official version is signed with it, or phones refuse the update
-    val releaseKey = System.getenv("EZOO_RELEASE_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
+    val releaseKey = System.getenv("deeper_RELEASE_KEYSTORE")?.let { file(it) }?.takeIf { it.isFile }
     signingConfigs {
         if (releaseKey != null) {
             create("official") {
                 storeFile = releaseKey
-                storePassword = System.getenv("EZOO_RELEASE_STORE_PASSWORD")
-                keyAlias = System.getenv("EZOO_RELEASE_KEY_ALIAS")
-                keyPassword = System.getenv("EZOO_RELEASE_KEY_PASSWORD")
+                storePassword = System.getenv("deeper_RELEASE_STORE_PASSWORD")
+                keyAlias = System.getenv("deeper_RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("deeper_RELEASE_KEY_PASSWORD")
             }
         }
         if (testKey != null) {
             create("test") {
                 storeFile = testKey
                 storePassword = "android"
-                keyAlias = "ezoo-test"
+                keyAlias = "deeper-test"
                 keyPassword = "android"
             }
         }

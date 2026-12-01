@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -12,7 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.ezoo.download.engine.AdBlock
+import com.deeper.download.engine.AdBlock
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
@@ -221,7 +221,7 @@ private object Resources {
             fun fail(@Suppress("UNUSED_PARAMETER") why: String) {
                 end()
             }
-        }, "EzooRes")
+        }, "deeperRes")
         val base = "https://cdn.jsdelivr.net/gh/gorhill/uBlock@$tag/src/"
         web.loadDataWithBaseURL(base, PAGE, "text/html", "utf-8", null)
         // never more than two minutes
@@ -253,9 +253,9 @@ const MIMES = { js: 'application/javascript', gif: 'image/gif', png: 'image/png'
         out.push({ name, aliases, kind: { mime }, content: b64(bytes) });
       } catch (e) {}
     }
-    EzooRes.done(JSON.stringify(out));
+    deeperRes.done(JSON.stringify(out));
   } catch (e) {
-    EzooRes.fail(String(e));
+    deeperRes.fail(String(e));
   }
 })();
 </script>"""

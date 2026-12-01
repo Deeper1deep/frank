@@ -14,7 +14,7 @@ use std::time::Duration;
 use tiny_http::{Header, Method, Request, Response, Server};
 
 /// Addresses the user chose to download with the browser itself (the server
-/// refused Ezoo Download): the extension leaves them to the browser once.
+/// refused deeper Download): the extension leaves them to the browser once.
 static FOR_BROWSER: std::sync::Mutex<Vec<(String, std::time::Instant)>> = std::sync::Mutex::new(Vec::new());
 
 /// Version of the browser add-in that ships with this program.
@@ -113,7 +113,7 @@ struct ResolveRequest {
     referer: Option<String>,
 }
 
-/// "Download all links with Ezoo Download" from the browser's right click menu.
+/// "Download all links with deeper Download" from the browser's right click menu.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LinksRequest {
@@ -147,7 +147,7 @@ pub enum ApiEvent {
     /// the setup of a new version wants the program closed (it saves
     /// everything first; the downloads go on after the update)
     Quit,
-    /// the Ezoo Download add-on in Firefox is older than this program
+    /// the deeper Download add-on in Firefox is older than this program
     /// (Firefox keeps its own copy): offer to put the new one in
     OldFirefoxAddon,
     /// a download handed over on the command line of another start
@@ -189,7 +189,7 @@ pub fn notify_quit(port: u16) -> bool {
     }
     let mut buf = String::new();
     let _ = s.read_to_string(&mut buf);
-    buf.contains("Ezoo")
+    buf.contains("deeper")
 }
 
 /// What Windows may hand over to open: a magnet link or a .torrent file
@@ -227,7 +227,7 @@ pub fn bind(port: u16) -> Result<Server, String> {
     Server::http(("127.0.0.1", port)).map_err(|e| e.to_string())
 }
 
-/// Another Ezoo Download is already running: hand it the torrent to open.
+/// Another deeper Download is already running: hand it the torrent to open.
 pub fn notify_open_torrent(port: u16, source: &str) -> bool {
     let Ok(mut s) = TcpStream::connect_timeout(&([127, 0, 0, 1], port).into(), Duration::from_millis(800)) else {
         return false;
@@ -286,7 +286,7 @@ pub fn notify_existing(port: u16) -> Existing {
     }
     let mut buf = String::new();
     let _ = s.read_to_string(&mut buf);
-    if !(buf.contains("Ezoo") || buf.starts_with("HTTP/1.1 200")) {
+    if !(buf.contains("deeper") || buf.starts_with("HTTP/1.1 200")) {
         return Existing::None;
     }
     let body = buf.split("\r\n\r\n").nth(1).unwrap_or_default();
@@ -315,7 +315,7 @@ pub fn show_on_own_port(port: u16) -> bool {
     }
     let mut buf = String::new();
     let _ = s.read_to_string(&mut buf);
-    buf.starts_with("HTTP/1.1 200") && buf.contains("Ezoo")
+    buf.starts_with("HTTP/1.1 200") && buf.contains("deeper")
 }
 
 /// Which of the program's two ports a request came in on.
@@ -346,7 +346,7 @@ pub fn serve(
     on_event: impl Fn(ApiEvent) + Send + 'static,
 ) {
     std::thread::Builder::new()
-        .name(format!("ezoo-api-{door:?}"))
+        .name(format!("deeper-api-{door:?}"))
         .spawn(move || {
             for req in server.incoming_requests() {
                 // one request that goes wrong must not close the door for
@@ -381,7 +381,7 @@ pub fn bind_main(last: u16) -> Option<(Server, u16)> {
 /// and was not seen before.
 fn signed(req: &Request, path: &str) -> bool {
     let Some(key) = TOKEN.get().filter(|k| !k.is_empty()) else { return false };
-    let (Some(time), Some(nonce), Some(sig)) = (header(req, "X-Ezoo-Time"), header(req, "X-Ezoo-Nonce"), header(req, "X-Ezoo-Sig")) else {
+    let (Some(time), Some(nonce), Some(sig)) = (header(req, "X-deeper-Time"), header(req, "X-deeper-Nonce"), header(req, "X-deeper-Sig")) else {
         return false;
     };
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0);
@@ -409,7 +409,7 @@ pub fn sign_headers(method: &str, path: &str) -> String {
     let time = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0).to_string();
     let nonce = swiftget_engine::secret::random_nonce();
     let sig = swiftget_engine::secret::request_signature(&key, method, path, &time, &nonce);
-    format!("X-Ezoo-Time: {time}\r\nX-Ezoo-Nonce: {nonce}\r\nX-Ezoo-Sig: {sig}\r\n")
+    format!("X-deeper-Time: {time}\r\nX-deeper-Nonce: {nonce}\r\nX-deeper-Sig: {sig}\r\n")
 }
 
 fn is_http(u: &str) -> bool {
@@ -504,13 +504,13 @@ fn pair(req: Request, on_event: &impl Fn(ApiEvent)) {
 }
 
 /// The Firefox add-on that asks is older than the one of this program.
-/// Add-ins say their version (X-Ezoo-Ext, since 1.0.10); a Firefox add-on
+/// Add-ins say their version (X-deeper-Ext, since 1.0.10); a Firefox add-on
 /// that says nothing is from before.
 fn old_firefox_addon(req: &Request) -> bool {
     is_old_firefox(
-        header(req, "X-Ezoo-Browser").as_deref(),
+        header(req, "X-deeper-Browser").as_deref(),
         &header(req, "User-Agent").unwrap_or_default(),
-        header(req, "X-Ezoo-Ext").as_deref(),
+        header(req, "X-deeper-Ext").as_deref(),
         &bundled_extension_version(),
     )
 }
@@ -580,11 +580,11 @@ fn handle(mut req: Request, door: Door, config: &impl Fn() -> String, on_event: 
         }
         // an add-in with the key says who it is: the browser's helper may be
         // started by it from now on (one without the key is never added)
-        if let Some(id) = header(&req, "X-Ezoo-Id") {
+        if let Some(id) = header(&req, "X-deeper-Id") {
             crate::nativehost::saw_addin(id.trim());
         }
         ADDIN_SEEN.store(now_secs(), Ordering::Relaxed);
-        if header(&req, "X-Ezoo-Helper").is_some() {
+        if header(&req, "X-deeper-Helper").is_some() {
             HELPER_SEEN.store(now_secs(), Ordering::Relaxed);
         }
     }
@@ -602,7 +602,7 @@ fn handle(mut req: Request, door: Door, config: &impl Fn() -> String, on_event: 
             // "repair": "Repair the browser add-in" was used (the add-in
             // starts again on a new number)
             let body = format!(
-                r#"{{"app":"EzooDownload","version":"{}","ext":"{}","repair":{}}}"#,
+                r#"{{"app":"deeperDownload","version":"{}","ext":"{}","repair":{}}}"#,
                 env!("CARGO_PKG_VERSION"),
                 bundled_extension_version(),
                 REPAIR.load(std::sync::atomic::Ordering::Relaxed)
@@ -662,15 +662,15 @@ fn handle(mut req: Request, door: Door, config: &impl Fn() -> String, on_event: 
         }
         (Method::Post, "/quit") => {
             on_event(ApiEvent::Quit);
-            reply(req, 200, r#"{"ok":true,"app":"Ezoo"}"#)
+            reply(req, 200, r#"{"ok":true,"app":"deeper"}"#)
         }
         (Method::Post, "/show") => {
             if ui_hangs() {
-                let body = format!(r#"{{"ok":true,"app":"Ezoo","hangs":true,"pid":{}}}"#, std::process::id());
+                let body = format!(r#"{{"ok":true,"app":"deeper","hangs":true,"pid":{}}}"#, std::process::id());
                 return reply(req, 200, &body);
             }
             on_event(ApiEvent::Show);
-            reply(req, 200, r#"{"ok":true,"app":"Ezoo"}"#)
+            reply(req, 200, r#"{"ok":true,"app":"deeper"}"#)
         }
         (Method::Post, "/playlist") => {
             let mut body = String::new();
@@ -877,19 +877,19 @@ mod tests {
     }
 
     /// The browser's helper (crates/host) talks to the program as the add-in
-    /// does: run with EZOO_HOST_BIN = the built helper.
+    /// does: run with deeper_HOST_BIN = the built helper.
     #[test]
     fn the_helper_gets_through() {
         use std::io::{Read, Write};
-        let Some(bin) = std::env::var_os("EZOO_HOST_BIN") else { return };
+        let Some(bin) = std::env::var_os("deeper_HOST_BIN") else { return };
         let _ = TOKEN.set("a".repeat(64));
         let token = TOKEN.get().unwrap().clone();
         let main = bind(0).unwrap();
         let mport = main.server_addr().to_ip().unwrap().port();
         serve(main, Door::Main, || r#"{"ok":true,"from":"config"}"#.to_string(), |_| {});
-        let dir = std::env::temp_dir().join(format!("ezoo-helper-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("deeper-helper-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        let host = dir.join("ezoo-host");
+        let host = dir.join("deeper-host");
         std::fs::copy(&bin, &host).unwrap();
         std::fs::write(dir.join("settings.json"), format!(r#"{{"api_port":{mport},"api_token":"{token}"}}"#)).unwrap();
         std::fs::write(dir.join("app.json"), serde_json::json!({ "settings": dir.join("settings.json") }).to_string()).unwrap();
@@ -917,7 +917,7 @@ mod tests {
         assert!(a["body"].as_str().unwrap().contains("config"));
         let a = ask(serde_json::json!({ "id": 2, "method": "GET", "path": "/ping", "ms": 3000 }));
         assert_eq!(a["status"], 200);
-        assert!(a["body"].as_str().unwrap().contains("EzooDownload"));
+        assert!(a["body"].as_str().unwrap().contains("deeperDownload"));
         let a = ask(serde_json::json!({ "id": 3, "method": "POST", "path": "/nothing", "body": "{}", "ms": 3000 }));
         assert_eq!(a["status"], 404);
         // a wrong key: the program says no
@@ -972,7 +972,7 @@ mod tests {
     fn signed_requests_only_once() {
         let _ = TOKEN.set("a".repeat(64));
         let h = sign_headers("POST", "/add");
-        assert!(h.contains("X-Ezoo-Sig: ") && !h.contains(&"a".repeat(64)), "the key itself is never sent");
+        assert!(h.contains("X-deeper-Sig: ") && !h.contains(&"a".repeat(64)), "the key itself is never sent");
     }
 
     use super::*;

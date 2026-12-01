@@ -1,4 +1,4 @@
-package com.ezoo.download.engine
+package com.deeper.download.engine
 
 import org.json.JSONArray
 import org.json.JSONObject

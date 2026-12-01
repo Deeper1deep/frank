@@ -1,9 +1,9 @@
-package com.ezoo.download.engine
+package com.deeper.download.engine
 
-/** The browser's ad blocking, in libezoo.so (crates/android/src/adblock.rs). */
+/** The browser's ad blocking, in libdeeper.so (crates/android/src/adblock.rs). */
 object AdBlock {
     init {
-        System.loadLibrary("ezoo")
+        System.loadLibrary("deeper")
     }
 
     /** Fetch every filter list into [dir] (JSON: ok, failed). Slow. */
