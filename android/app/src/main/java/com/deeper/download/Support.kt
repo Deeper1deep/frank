@@ -106,7 +106,7 @@ fun SupportDialog() {
                 Text(L.t("sup_downloads", Support.total), color = Ui.Violet, fontWeight = FontWeight.Bold, fontSize = 14.sp, textAlign = TextAlign.Center)
             }
             Text(L.t("sup_text"), color = Ui.Label, fontSize = 15.sp, textAlign = TextAlign.Center)
-            SupportButton(L.t("support_paypal"), Color(0xFF003087)) { open("https://www.paypal.com/paypalme/ahmedezzat99") }
+            SupportButton(L.t("support_paypal"), Color(0xFF003087)) { open("https://www.paypal.com/paypalme/Deeper") }
             SupportButton(L.t("support_instapay"), Ui.Violet) { open("https://ipn.eg/S/a7medek/instapay/1pmCQ7") }
             Text(
                 L.t("sup_later"),
