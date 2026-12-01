@@ -1,12 +1,12 @@
-package com.ezoo.download.engine
+package com.deeper.download.engine
 
 /**
- * The download engine of Ezoo Download (the same one as the Windows
- * program), in libezoo.so: crates/android.
+ * The download engine of deeper Download (the same one as the Windows
+ * program), in libdeeper.so: crates/android.
  */
 object Engine {
     init {
-        System.loadLibrary("ezoo")
+        System.loadLibrary("deeper")
     }
 
     /** Starts it once. Null when it runs, else what went wrong. */
