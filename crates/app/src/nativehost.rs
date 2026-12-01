@@ -1,5 +1,5 @@
 //! The browser talks to the program through a small helper of ours that the
-//! browser starts itself ("native messaging", ezoo-host.exe), not over the
+//! browser starts itself ("native messaging", deeper-host.exe), not over the
 //! network: nothing the browser does about web pages reaching this computer,
 //! and no port another program (or Windows) keeps, can stop it.
 //!
@@ -15,19 +15,19 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 
 /// The helper's name for the browsers.
-pub(crate) const NAME: &str = "com.ezoo.download";
+pub(crate) const NAME: &str = "com.deeper.download";
 
 /// Where each browser looks for helpers (the key's default value is the
 /// helper's description file). Opera and Vivaldi read Chrome's.
 #[cfg(windows)]
 const CHROMIUM_KEYS: &[&str] = &[
-    r"HKCU\Software\Google\Chrome\NativeMessagingHosts\com.ezoo.download",
-    r"HKCU\Software\Chromium\NativeMessagingHosts\com.ezoo.download",
-    r"HKCU\Software\Microsoft\Edge\NativeMessagingHosts\com.ezoo.download",
-    r"HKCU\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.ezoo.download",
+    r"HKCU\Software\Google\Chrome\NativeMessagingHosts\com.deeper.download",
+    r"HKCU\Software\Chromium\NativeMessagingHosts\com.deeper.download",
+    r"HKCU\Software\Microsoft\Edge\NativeMessagingHosts\com.deeper.download",
+    r"HKCU\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\com.deeper.download",
 ];
 #[cfg(windows)]
-const FIREFOX_KEY: &str = r"HKCU\Software\Mozilla\NativeMessagingHosts\com.ezoo.download";
+const FIREFOX_KEY: &str = r"HKCU\Software\Mozilla\NativeMessagingHosts\com.deeper.download";
 
 struct State {
     dir: PathBuf,
@@ -39,9 +39,9 @@ static STATE: Mutex<Option<State>> = Mutex::new(None);
 
 fn host_file_name() -> &'static str {
     if cfg!(windows) {
-        "ezoo-host.exe"
+        "deeper-host.exe"
     } else {
-        "ezoo-host"
+        "deeper-host"
     }
 }
 
@@ -127,7 +127,7 @@ fn put_helper(dir: &Path, bytes: &[u8]) -> Option<PathBuf> {
     use sha2::Digest;
     let sum = sha2::Sha256::digest(bytes);
     let tag: String = sum.iter().take(6).map(|b| format!("{b:02x}")).collect();
-    let name = if cfg!(windows) { format!("ezoo-host-{tag}.exe") } else { format!("ezoo-host-{tag}") };
+    let name = if cfg!(windows) { format!("deeper-host-{tag}.exe") } else { format!("deeper-host-{tag}") };
     let path = dir.join(&name);
     if std::fs::read(&path).map(|have| have != bytes).unwrap_or(true) {
         let tmp = dir.join(format!("{name}.new"));
@@ -144,7 +144,7 @@ fn put_helper(dir: &Path, bytes: &[u8]) -> Option<PathBuf> {
     if let Ok(rd) = std::fs::read_dir(dir) {
         for e in rd.flatten() {
             let n = e.file_name().to_string_lossy().to_string();
-            if n.starts_with("ezoo-host-") && n != name {
+            if n.starts_with("deeper-host-") && n != name {
                 let _ = std::fs::remove_file(e.path());
             }
         }
@@ -201,7 +201,7 @@ fn chromium_manifest(host: &Path, ids: &BTreeSet<String>) -> String {
     let origins: Vec<String> = ids.iter().map(|i| format!("chrome-extension://{i}/")).collect();
     serde_json::to_string_pretty(&serde_json::json!({
         "name": NAME,
-        "description": "Ezoo Download",
+        "description": "deeper Download",
         "path": host.display().to_string(),
         "type": "stdio",
         "allowed_origins": origins,
@@ -212,7 +212,7 @@ fn chromium_manifest(host: &Path, ids: &BTreeSet<String>) -> String {
 fn firefox_manifest(host: &Path) -> String {
     serde_json::to_string_pretty(&serde_json::json!({
         "name": NAME,
-        "description": "Ezoo Download",
+        "description": "deeper Download",
         "path": host.display().to_string(),
         "type": "stdio",
         "allowed_extensions": [crate::browser::firefox_addon_id()],
@@ -254,13 +254,13 @@ mod tests {
 
     #[test]
     fn the_helper_is_put_in_place() {
-        let dir = std::env::temp_dir().join(format!("ezoo-host-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("deeper-host-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("ezoo-host-old"), b"old").unwrap();
+        std::fs::write(dir.join("deeper-host-old"), b"old").unwrap();
         let a = put_helper(&dir, b"one").unwrap();
         assert!(a.is_file());
-        assert!(!dir.join("ezoo-host-old").exists(), "an older copy goes");
+        assert!(!dir.join("deeper-host-old").exists(), "an older copy goes");
         let b = put_helper(&dir, b"two").unwrap();
         assert_ne!(a, b, "new contents, a new name (the old one may be open)");
         assert_eq!(put_helper(&dir, b"two").unwrap(), b);

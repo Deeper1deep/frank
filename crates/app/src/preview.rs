@@ -139,7 +139,7 @@ mod tests {
 
     #[test]
     fn plays_through_a_second_name() {
-        let dir = std::env::temp_dir().join(format!("ezoo-preview-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("deeper-preview-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let part = dir.join("a.mp4.sgpart");
         std::fs::write(&part, b"data").unwrap();
