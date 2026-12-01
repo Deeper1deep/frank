@@ -11,7 +11,7 @@ use std::time::Duration;
 use swiftget_engine::{Manager, NewDownload, Status};
 
 fn manager(tag: &str) -> (Arc<Manager>, std::path::PathBuf) {
-    let root = std::env::temp_dir().join(format!("ezoo-faults-{tag}-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-faults-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let mgr = Manager::new(tokio::runtime::Handle::current(), root.join("app")).unwrap();
     (mgr, root)

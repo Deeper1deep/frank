@@ -84,7 +84,7 @@ async fn site(data: Arc<Vec<u8>>, sent: Arc<AtomicU64>) -> u16 {
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn only_the_part_is_read_and_cut_where_asked() {
     let Some(ff) = ffmpeg() else { return };
-    let dir = std::env::temp_dir().join(format!("ezoo-clip-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("deeper-clip-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let video = make_video(&dir);
@@ -146,7 +146,7 @@ async fn only_the_part_is_read_and_cut_where_asked() {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn stopping_stops_ffmpeg() {
     let Some(ff) = ffmpeg() else { return };
-    let dir = std::env::temp_dir().join(format!("ezoo-clip-stop-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("deeper-clip-stop-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let video = make_video(&dir);
@@ -223,7 +223,7 @@ async fn wait_done(mgr: &Arc<swiftget_engine::Manager>, id: u64) -> swiftget_eng
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn parts_of_a_stream_and_of_separate_picture_and_sound() {
     let Some(ff) = ffmpeg() else { return };
-    let root = std::env::temp_dir().join(format!("ezoo-clip-mgr-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-clip-mgr-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let site_dir = root.join("site");
     std::fs::create_dir_all(&site_dir).unwrap();

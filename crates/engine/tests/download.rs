@@ -299,7 +299,7 @@ async fn folder_changed_while_downloading() {
     let data = test_data(3 * 1024 * 1024 + 7);
     let port = serve(data.clone()).await;
     let url = format!("http://127.0.0.1:{port}/files/test.bin");
-    let root = std::env::temp_dir().join(format!("ezoo-retarget-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-retarget-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let (first, second) = (root.join("first"), root.join("second"));
     std::fs::create_dir_all(&first).unwrap();
@@ -343,7 +343,7 @@ async fn folder_changed_while_running() {
     let data = test_data(3 * 1024 * 1024 + 7);
     let port = serve(data.clone()).await;
     let url = format!("http://127.0.0.1:{port}/files/test.bin");
-    let root = std::env::temp_dir().join(format!("ezoo-retarget2-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-retarget2-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let (first, second) = (root.join("first"), root.join("second"));
     std::fs::create_dir_all(&first).unwrap();
@@ -434,12 +434,12 @@ async fn serve_files(files: Vec<(&'static str, Arc<Vec<u8>>)>) -> u16 {
 /// it downloads. The joined file in the new folder must have both.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn video_and_sound_folder_changed() {
-    let (Ok(v), Ok(a)) = (std::fs::read(std::env::var("EZOO_TEST_VIDEO").unwrap_or_default()), std::fs::read(std::env::var("EZOO_TEST_AUDIO").unwrap_or_default())) else {
+    let (Ok(v), Ok(a)) = (std::fs::read(std::env::var("deeper_TEST_VIDEO").unwrap_or_default()), std::fs::read(std::env::var("deeper_TEST_AUDIO").unwrap_or_default())) else {
         return; // test media not given
     };
     let (vlen, alen) = (v.len(), a.len());
     let port = serve_files(vec![("/v.mp4", Arc::new(v)), ("/a.m4a", Arc::new(a))]).await;
-    let root = std::env::temp_dir().join(format!("ezoo-retarget-av-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-retarget-av-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let (first, second) = (root.join("first"), root.join("second"));
     std::fs::create_dir_all(&first).unwrap();
@@ -617,7 +617,7 @@ async fn serve_expiring(data: Arc<Vec<u8>>, wrong_size_once: bool) -> u16 {
 async fn run_expiring(wrong_size_once: bool) {
     let data = test_data(3 * 1024 * 1024 + 11);
     let port = serve_expiring(data.clone(), wrong_size_once).await;
-    let root = std::env::temp_dir().join(format!("ezoo-expire-{}-{port}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-expire-{}-{port}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let dir = root.join("out");
     std::fs::create_dir_all(&dir).unwrap();
@@ -726,7 +726,7 @@ async fn busy_server_needs_no_resume_click() {
             }
         });
     }
-    let root = std::env::temp_dir().join(format!("ezoo-busy-{}-{port}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-busy-{}-{port}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let dir = root.join("out");
     std::fs::create_dir_all(&dir).unwrap();
@@ -823,7 +823,7 @@ async fn silent_server_does_not_hold_the_download() {
             }
         });
     }
-    let root = std::env::temp_dir().join(format!("ezoo-quiet-{}-{port}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-quiet-{}-{port}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let dir = root.join("out");
     std::fs::create_dir_all(&dir).unwrap();
@@ -911,7 +911,7 @@ async fn hls_byte_ranges_after_a_redirect() {
             }
         });
     }
-    let dir = std::env::temp_dir().join(format!("ezoo-hls-range-{port}"));
+    let dir = std::env::temp_dir().join(format!("deeper-hls-range-{port}"));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let job = swiftget_engine::hls::HlsJob {
@@ -995,7 +995,7 @@ async fn range_ignored_means_one_connection() {
     let p = probe(&shared.client(), &format!("http://127.0.0.1:{port}/ver.bin"), &RequestHeaders::default(), "test").await.unwrap();
     assert!(!p.resumable, "a range that was not honoured is no resume");
     assert_eq!(p.total_size, Some(data.len() as u64));
-    let root = std::env::temp_dir().join(format!("ezoo-norange-{}-{port}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-norange-{}-{port}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(root.join("out")).unwrap();
     let mgr = swiftget_engine::Manager::new(tokio::runtime::Handle::current(), root.join("app")).unwrap();
@@ -1024,7 +1024,7 @@ async fn file_changed_on_the_server_starts_again() {
     let files = Arc::new(vec![old.clone(), new.clone()]);
     let version = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     let port = serve_versions(files, version.clone(), true).await;
-    let root = std::env::temp_dir().join(format!("ezoo-etag-{}-{port}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-etag-{}-{port}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(root.join("out")).unwrap();
     let mgr = swiftget_engine::Manager::new(tokio::runtime::Handle::current(), root.join("app")).unwrap();
@@ -1067,7 +1067,7 @@ async fn file_changed_on_the_server_starts_again() {
 async fn removing_an_old_download_leaves_the_new_ones_file() {
     let data: Arc<Vec<u8>> = Arc::new((0..2_000_000u32).map(|i| (i % 251) as u8).collect());
     let port = serve_files(vec![("/big.bin", data.clone())]).await;
-    let root = std::env::temp_dir().join(format!("ezoo-same-name-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-same-name-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let dir = root.join("dl");
     std::fs::create_dir_all(&dir).unwrap();
@@ -1169,7 +1169,7 @@ async fn a_site_that_allows_fewer_connections() {
             }
         });
     }
-    let root = std::env::temp_dir().join(format!("ezoo-429-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-429-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let mgr = swiftget_engine::Manager::new(tokio::runtime::Handle::current(), root.join("app")).unwrap();
     let url = format!("http://127.0.0.1:{port}/big.bin");
@@ -1262,7 +1262,7 @@ async fn a_site_that_forbids_extra_connections() {
             }
         });
     }
-    let root = std::env::temp_dir().join(format!("ezoo-403-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-403-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let mgr = swiftget_engine::Manager::new(tokio::runtime::Handle::current(), root.join("app")).unwrap();
     let url = format!("http://localhost:{port}/big.bin");
@@ -1353,7 +1353,7 @@ async fn a_site_that_drops_extra_connections() {
             }
         });
     }
-    let root = std::env::temp_dir().join(format!("ezoo-drops-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-drops-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let mgr = swiftget_engine::Manager::new(tokio::runtime::Handle::current(), root.join("app")).unwrap();
     let id = mgr.add(swiftget_engine::NewDownload {
@@ -1473,7 +1473,7 @@ async fn a_slow_last_connection_does_not_hold_the_end() {
 async fn replace_keeps_the_old_file_until_the_new_one_is_done() {
     let data: Arc<Vec<u8>> = Arc::new((0..500_000u32).map(|i| (i % 249) as u8).collect());
     let port = serve_files(vec![("/f.bin", data.clone())]).await;
-    let root = std::env::temp_dir().join(format!("ezoo-replace-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-replace-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let dir = root.join("dl");
     std::fs::create_dir_all(&dir).unwrap();
