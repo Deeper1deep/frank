@@ -1,13 +1,13 @@
 [package]
-name = "ezoo-android"
+name = "deeper-android"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Ezoo Download for Android: the download engine, called from the app (JNI)"
+description = "deeper Download for Android: the download engine, called from the app (JNI)"
 publish = false
 
 [lib]
-name = "ezoo"
+name = "deeper"
 crate-type = ["cdylib"]
 
 [dependencies]

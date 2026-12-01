@@ -1,7 +1,7 @@
-//! Ezoo Download for Android: the same download engine as the Windows
+//! deeper Download for Android: the same download engine as the Windows
 //! program, called by the app (Kotlin) through JNI.
 //!
-//! The app's `com.ezoo.download.engine.Engine` object declares these
+//! The app's `com.deeper.download.engine.Engine` object declares these
 //! functions (`external fun`). Lists come back as JSON text.
 
 mod adblock;
@@ -39,7 +39,7 @@ fn jtext(env: &mut JNIEnv, s: &str) -> jstring {
 
 /// Starts the engine once: `data_dir` keeps the list and the settings (the
 /// app's own folder), `download_dir` gets the files, each kind in its
-/// folder (Download/Ezoo/Video, /Music, ...).
+/// folder (Download/deeper/Video, /Music, ...).
 fn init(data_dir: PathBuf, download_dir: PathBuf, native_dir: Option<PathBuf>) -> anyhow::Result<()> {
     if ENGINE.get().is_some() {
         return Ok(());
@@ -47,13 +47,13 @@ fn init(data_dir: PathBuf, download_dir: PathBuf, native_dir: Option<PathBuf>) -
     // the app's own ffmpeg (joins a video's picture and sound, makes MP3):
     // a program packed as libffmpeg.so, so Android lets it run
     if let Some(ff) = native_dir.map(|d| d.join("libffmpeg.so")).filter(|f| f.is_file()) {
-        std::env::set_var("EZOO_FFMPEG", ff);
+        std::env::set_var("deeper_FFMPEG", ff);
     }
-    let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(4).enable_all().thread_name("ezoo").build()?;
+    let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(4).enable_all().thread_name("deeper").build()?;
     let marker = data_dir.join("android-folder");
     let mgr = Manager::new(rt.handle().clone(), data_dir)?;
     let mut s = mgr.settings();
-    // the first start: Download/Ezoo, each kind in its folder. Afterwards
+    // the first start: Download/deeper, each kind in its folder. Afterwards
     // the user's own choice (the app's settings) stays
     let first = !marker.exists() && s.download_dir != download_dir;
     if first || !s.download_dir.is_absolute() {
@@ -69,7 +69,7 @@ fn init(data_dir: PathBuf, download_dir: PathBuf, native_dir: Option<PathBuf>) -
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_init<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_init<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     data_dir: JString<'l>,
@@ -89,7 +89,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_init<'l>(
 /// A new download of `url`, started at once. The name comes from the
 /// server when `file_name` is empty. Returns its number (0: not started).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_add<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_add<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     url: JString<'l>,
@@ -123,7 +123,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_add<'l>(
 
 /// The address is in the list already (its number, else 0).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_find<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_find<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     url: JString<'l>,
@@ -134,28 +134,28 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_find<'l>(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_start(_env: JNIEnv, _this: JObject, id: jlong) {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_start(_env: JNIEnv, _this: JObject, id: jlong) {
     if let Some(m) = mgr() {
         m.start(id as u64);
     }
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_pause(_env: JNIEnv, _this: JObject, id: jlong) {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_pause(_env: JNIEnv, _this: JObject, id: jlong) {
     if let Some(m) = mgr() {
         m.pause(id as u64);
     }
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_restart(_env: JNIEnv, _this: JObject, id: jlong) {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_restart(_env: JNIEnv, _this: JObject, id: jlong) {
     if let Some(m) = mgr() {
         m.restart(id as u64);
     }
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_remove(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_remove(
     _env: JNIEnv,
     _this: JObject,
     id: jlong,
@@ -167,14 +167,14 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_remove(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_startAll(_env: JNIEnv, _this: JObject) {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_startAll(_env: JNIEnv, _this: JObject) {
     if let Some(m) = mgr() {
         m.start_all();
     }
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_pauseAll(_env: JNIEnv, _this: JObject) {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_pauseAll(_env: JNIEnv, _this: JObject) {
     if let Some(m) = mgr() {
         m.pause_all();
     }
@@ -182,7 +182,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_pauseAll(_env: JNIEn
 
 /// Something is downloading now (the app keeps its service running).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_busy(_env: JNIEnv, _this: JObject) -> jboolean {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_busy(_env: JNIEnv, _this: JObject) -> jboolean {
     let busy = mgr().is_some_and(|m| {
         m.snapshot().iter().any(|d| d.status.is_running() || d.status == swiftget_engine::Status::Queued)
     });
@@ -195,7 +195,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_busy(_env: JNIEnv, _
 
 /// Every download, newest first, as JSON.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_list<'l>(mut env: JNIEnv<'l>, _this: JObject<'l>) -> jstring {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_list<'l>(mut env: JNIEnv<'l>, _this: JObject<'l>) -> jstring {
     let Some(m) = mgr() else { return jtext(&mut env, "[]") };
     let mut all = m.snapshot();
     all.sort_by(|a, b| b.added_at.cmp(&a.added_at));
@@ -227,7 +227,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_list<'l>(mut env: JN
 
 /// The downloads finished since the last call (for their notification).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_takeCompleted<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_takeCompleted<'l>(
     env: JNIEnv<'l>,
     _this: JObject<'l>,
 ) -> jlongArray {
@@ -243,7 +243,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_takeCompleted<'l>(
 
 /// The list is written to the disk (the app goes away).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_shutdown(_env: JNIEnv, _this: JObject) {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_shutdown(_env: JNIEnv, _this: JObject) {
     if let Some(m) = mgr() {
         m.shutdown();
     }
@@ -253,7 +253,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_shutdown(_env: JNIEn
 /// folder it goes to) or a web page (a video page: yt-dlp's work). JSON.
 /// Called off the app's main thread: it waits for the server.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_probe<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_probe<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     url: JString<'l>,
@@ -282,7 +282,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_probe<'l>(
 
 /// The kind (folder) of a file name: "Video", "Music", ...
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_categoryOf<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_categoryOf<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     name: JString<'l>,
@@ -302,7 +302,7 @@ static VIDEOS: Mutex<Vec<(String, YtInfo)>> = Mutex::new(Vec::new());
 /// the qualities to pick from, as the Windows program shows them. JSON:
 /// {title, site, options: [{key, label, sub, ext, size, audio}]} or {error}.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_videoOptions<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_videoOptions<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     page: JString<'l>,
@@ -343,7 +343,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_videoOptions<'l>(
 
 /// Download one quality of a page looked at by `videoOptions`: its number.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_addVideo<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_addVideo<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     page: JString<'l>,
@@ -382,12 +382,12 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_addVideo<'l>(
 }
 
 // ------------------------------------------------------------ ad blocking
-// (com.ezoo.download.engine.AdBlock)
+// (com.deeper.download.engine.AdBlock)
 
 /// Fetch the filter lists (all of them) into `dir`. JSON {ok, failed}.
 /// Slow: off the main thread.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_update<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_AdBlock_update<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     dir: JString<'l>,
@@ -401,7 +401,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_update<'l>(
 
 /// Build the blocker of these groups ("ads,privacy,cookies"): lists read.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_load<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_AdBlock_load<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     dir: JString<'l>,
@@ -423,7 +423,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_load<'l>(
 
 /// When the lists were last fetched (seconds since 1970; 0: never).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_listsTime<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_AdBlock_listsTime<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     dir: JString<'l>,
@@ -435,7 +435,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_listsTime<'l>(
 /// A request of a page: "" let it go, "B" block it, "R<data:...>" answer
 /// with this stand-in.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_check<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_AdBlock_check<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     url: JString<'l>,
@@ -451,7 +451,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_check<'l>(
 
 /// What a page gets at its start (JSON: css, script, generichide).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_cosmetic<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_AdBlock_cosmetic<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     url: JString<'l>,
@@ -464,7 +464,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_cosmetic<'l>(
 /// The generic hiding for the classes and ids of a page (CSS). The lists
 /// come space-separated.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_generic<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_AdBlock_generic<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     url: JString<'l>,
@@ -483,7 +483,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_AdBlock_generic<'l>(
 
 /// The settings the app shows (JSON: dir, categoryFolders, connections, maxActive).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_settings<'l>(mut env: JNIEnv<'l>, _this: JObject<'l>) -> jstring {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_settings<'l>(mut env: JNIEnv<'l>, _this: JObject<'l>) -> jstring {
     let Some(m) = mgr() else { return jtext(&mut env, "{}") };
     let s = m.settings();
     let out = json!({
@@ -497,7 +497,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_settings<'l>(mut env
 
 /// Change them (empty dir / 0: as it is). Null when saved, else why not.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_setSettings<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_setSettings<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     dir: JString<'l>,
@@ -525,7 +525,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_setSettings<'l>(
 
 /// The folder a file of this name goes to with the settings now.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_folderFor<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_folderFor<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     name: JString<'l>,
@@ -548,7 +548,7 @@ static UPDATE_TOTAL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64
 /// A newer version for this phone ("arm64" / "arm32"): JSON {version, url,
 /// sha256, sig}, {} when there is none, {error} when it can't be known.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_updateCheck<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_updateCheck<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     abi: JString<'l>,
@@ -590,7 +590,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_updateCheck<'l>(
 /// Download the APK of `release` (updateCheck's JSON, checked again) into
 /// `dir`: its path, or "!" + why not. Slow: off the main thread.
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_updateDownload<'l>(
+pub extern "system" fn Java_com_deeper_download_engine_Engine_updateDownload<'l>(
     mut env: JNIEnv<'l>,
     _this: JObject<'l>,
     release: JString<'l>,
@@ -608,7 +608,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_updateDownload<'l>(
     };
     // only addresses of our own repository
     if !r.url.starts_with(&format!("https://github.com/{}/", selfupdate::REPO)) {
-        return jtext(&mut env, "!the update is not on Ezoo Download's own page");
+        return jtext(&mut env, "!the update is not on deeper Download's own page");
     }
     UPDATE_DONE.store(0, Ordering::Relaxed);
     UPDATE_TOTAL.store(0, Ordering::Relaxed);
@@ -626,7 +626,7 @@ pub extern "system" fn Java_com_ezoo_download_engine_Engine_updateDownload<'l>(
 
 /// How far the update's download is (0..1000; -1 when its size is unknown).
 #[no_mangle]
-pub extern "system" fn Java_com_ezoo_download_engine_Engine_updateProgress(_env: JNIEnv, _this: JObject) -> jint {
+pub extern "system" fn Java_com_deeper_download_engine_Engine_updateProgress(_env: JNIEnv, _this: JObject) -> jint {
     use std::sync::atomic::Ordering;
     let (d, t) = (UPDATE_DONE.load(Ordering::Relaxed), UPDATE_TOTAL.load(Ordering::Relaxed));
     if t == 0 {

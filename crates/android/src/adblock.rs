@@ -269,10 +269,10 @@ fn hide_css<'a>(sels: impl Iterator<Item = &'a str>) -> String {
 mod tests {
     use super::*;
 
-    /// EZOO_AB_TEST=<folder with lists/ and resources.json>
+    /// deeper_AB_TEST=<folder with lists/ and resources.json>
     #[test]
     fn real_lists() {
-        let Some(dir) = std::env::var_os("EZOO_AB_TEST") else { return };
+        let Some(dir) = std::env::var_os("deeper_AB_TEST") else { return };
         let dir = PathBuf::from(dir);
         let t = std::time::Instant::now();
         let n = load(&dir, &["ads".into(), "privacy".into()]);
