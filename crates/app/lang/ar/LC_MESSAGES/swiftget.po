@@ -1510,8 +1510,8 @@ msgstr "نسخ مسار المجلد"
 msgid "Version {}"
 msgstr "الإصدار {}"
 
-msgid "Coded by Ahmed Ezzat"
-msgstr "Coded by Ahmed Ezzat"
+msgid "Coded by Deeper"
+msgstr "Coded by Deeper"
 
 msgid "Official download page (GitHub)"
 msgstr "صفحة التحميل الرسمية (GitHub)"
@@ -1519,8 +1519,8 @@ msgstr "صفحة التحميل الرسمية (GitHub)"
 msgid "Download Ezoo Download only from its official page."
 msgstr "حمّل Ezoo Download من صفحته الرسمية فقط."
 
-msgid "© Ezoo Tech – All rights reserved"
-msgstr "© Ezoo Tech – كل الحقوق محفوظة"
+msgid "© Deeper – All rights reserved"
+msgstr "© Deeper – كل الحقوق محفوظة"
 
 msgid "Like Ezoo Download? You can support its development:"
 msgstr "أعجبك Ezoo Download؟ يمكنك دعم تطويره:"
