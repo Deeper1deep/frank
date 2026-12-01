@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.widget.Toast
 import androidx.compose.foundation.background
@@ -46,7 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.ezoo.download.engine.Engine
+import com.deeper.download.engine.Engine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext

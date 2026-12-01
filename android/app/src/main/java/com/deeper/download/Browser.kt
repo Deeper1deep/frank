@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.annotation.SuppressLint
 import android.app.Activity
@@ -28,7 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.webkit.ScriptHandler
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
-import com.ezoo.download.engine.AdBlock
+import com.deeper.download.engine.AdBlock
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.net.URLDecoder

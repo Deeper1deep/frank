@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -252,7 +252,7 @@ private fun StartPage(b: Browser) {
         Box(Modifier.size(72.dp).clip(RoundedCornerShape(20.dp)).background(Ui.Gradient), contentAlignment = Alignment.Center) {
             Text("E", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 36.sp)
         }
-        Text(L.t("ezoo_browser"), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, color = Ui.Ink)
+        Text(L.t("deeper_browser"), fontWeight = FontWeight.ExtraBold, fontSize = 22.sp, color = Ui.Ink)
         Text(L.t("browser_tagline"), color = Ui.Muted, fontSize = 14.sp, textAlign = TextAlign.Center)
         Field(q, { q = it }, placeholder = L.t("search_hint"), trailing = {
             Text(

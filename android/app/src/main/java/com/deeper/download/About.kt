@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.content.Intent
 import android.net.Uri
@@ -57,17 +57,17 @@ fun AboutScreen(onBack: () -> Unit) {
             Box(Modifier.size(88.dp).clip(RoundedCornerShape(24.dp)).background(Ui.Gradient), contentAlignment = Alignment.Center) {
                 Image(painterResource(R.mipmap.ic_launcher_foreground), null, Modifier.size(88.dp))
             }
-            Text("Ezoo Download", fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, color = Ui.Ink)
+            Text("deeper Download", fontWeight = FontWeight.ExtraBold, fontSize = 24.sp, color = Ui.Ink)
             Text(L.t("version", Updater.current(ctx)), color = Ui.Muted, fontSize = 14.sp)
             Text(L.t("coded_by"), color = Ui.Ink, fontWeight = FontWeight.Bold, fontSize = 16.sp)
 
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                LinkButton("▶ YouTube", Color(0xFFE53935), Modifier.weight(1f)) { open("https://www.youtube.com/@Ezoo-Tech") }
+                LinkButton("▶ YouTube", Color(0xFFE53935), Modifier.weight(1f)) { open("https://www.youtube.com/@deeper-Tech") }
                 LinkButton("f  Facebook", Color(0xFF1877F2), Modifier.weight(1f)) { open("https://www.facebook.com/profile.php?id=61558130707674") }
             }
             LinkButton("⬇ " + L.t("official_page"), Ui.Ink, Modifier.fillMaxWidth()) {
-                open("https://github.com/AhmedEzo686/ezoo-download/releases/latest")
+                open("https://github.com/AhmedEzo686/deeper-download/releases/latest")
             }
             Text(L.t("only_official"), color = Ui.Muted, fontSize = 13.sp, textAlign = TextAlign.Center)
 

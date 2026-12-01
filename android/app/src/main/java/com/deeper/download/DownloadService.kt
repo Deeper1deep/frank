@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import android.app.Notification
 import android.app.PendingIntent
@@ -16,8 +16,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import com.ezoo.download.engine.Download
-import com.ezoo.download.engine.Engine
+import com.deeper.download.engine.Download
+import com.deeper.download.engine.Engine
 
 /**
  * Keeps the downloads going while the app is in the background: a
@@ -39,7 +39,7 @@ class DownloadService : Service() {
         val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0
         ServiceCompat.startForeground(this, ID_PROGRESS, progressNotification(emptyList()), type)
         wake = getSystemService(PowerManager::class.java)
-            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "ezoo:downloads")
+            .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "deeper:downloads")
             .apply { setReferenceCounted(false) }
         handler.post(tick)
     }
@@ -114,7 +114,7 @@ class DownloadService : Service() {
     )
 
     private fun progressNotification(active: List<Download>): Notification {
-        val b = NotificationCompat.Builder(this, EzooApp.CH_PROGRESS)
+        val b = NotificationCompat.Builder(this, deeperApp.CH_PROGRESS)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentIntent(openApp())
             .setOngoing(true)
@@ -143,7 +143,7 @@ class DownloadService : Service() {
         val tap = if (ok) Files.openIntent(this, d.path)?.let {
             PendingIntent.getActivity(this, d.id.toInt(), it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         } else null
-        return NotificationCompat.Builder(this, EzooApp.CH_DONE)
+        return NotificationCompat.Builder(this, deeperApp.CH_DONE)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(if (ok) L.t("n_done") else L.t("n_failed"))
             .setContentText(if (ok) d.name else listOfNotNull(d.name, d.error).joinToString(" - "))
@@ -155,7 +155,7 @@ class DownloadService : Service() {
     companion object {
         private const val ID_PROGRESS = 1
         private const val ID_DONE_BASE = 1000
-        private const val ACTION_PAUSE_ALL = "com.ezoo.download.PAUSE_ALL"
+        private const val ACTION_PAUSE_ALL = "com.deeper.download.PAUSE_ALL"
 
         @Volatile
         var running = false
