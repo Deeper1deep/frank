@@ -174,7 +174,7 @@ object Updater {
                     ctx, 8, confirm,
                     PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0),
                 )
-                val n = NotificationCompat.Builder(ctx, deeperApp.CH_DONE)
+                val n = NotificationCompat.Builder(ctx, DeeperApp.CH_DONE)
                     .setSmallIcon(R.drawable.ic_notify)
                     .setContentTitle(L.t("n_upd_title"))
                     .setContentText(L.t("n_upd_text", version))
