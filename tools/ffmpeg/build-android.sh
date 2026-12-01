@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ezoo Download's own small ffmpeg for Android: what the app uses of it
+# deeper Download's own small ffmpeg for Android: what the app uses of it
 # (joining a video's picture and sound without re-encoding, turning sound
 # into MP3 with LAME, streams into MP4). Nothing else: no network, no
 # devices, no hardware. LGPL build (LAME is LGPL), linked statically.
