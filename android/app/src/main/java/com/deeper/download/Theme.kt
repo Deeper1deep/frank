@@ -1,4 +1,4 @@
-package com.ezoo.download
+package com.deeper.download
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Typography
@@ -41,7 +41,7 @@ object Ui {
 }
 
 @Composable
-fun EzooTheme(content: @Composable () -> Unit) {
+fun deeperTheme(content: @Composable () -> Unit) {
     val base = Typography()
     fun TextStyle.cairo() = copy(fontFamily = Ui.Cairo)
     val type = Typography(
