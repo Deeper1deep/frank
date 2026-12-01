@@ -263,7 +263,7 @@ jobs:
             if ($xpi) {
               Copy-Item $xpi.FullName "$p/deeper-download-firefox.xpi"
               Copy-Item $xpi.FullName "dist/deeper-download-firefox.xpi"
-              $fx = "{`n  ""addons"": {`n    ""deeper-download@deeper-tech.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeper-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
+              $fx = "{`n  ""addons"": {`n    ""deeper-download@deeper.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeper-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
               [IO.File]::WriteAllText("$PWD/dist/firefox-updates.json", $fx)
             } else { Write-Host "::warning::the Firefox add-on was not signed" }
           } elseif ($env:IS_RELEASE -eq "true") { Write-Host "::warning::AMO_JWT_ISSUER / AMO_JWT_SECRET are not set: the Firefox add-on is not signed" }
@@ -272,7 +272,7 @@ jobs:
           if (-not (Test-Path "$p/deeper-download-firefox.xpi") -and (Test-Path $signed)) {
             Copy-Item $signed "$p/deeper-download-firefox.xpi"
             Copy-Item $signed "dist/deeper-download-firefox.xpi"
-            $fx = "{`n  ""addons"": {`n    ""deeper-download@deeper-tech.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeper-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
+            $fx = "{`n  ""addons"": {`n    ""deeper-download@deeper.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeper-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
             [IO.File]::WriteAllText("$PWD/dist/firefox-updates.json", $fx)
           }
           # never an older add-on in the setup: installing it would put the
