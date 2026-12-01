@@ -71,7 +71,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "deeper-download@deeper-tech.com",
+      "id": "deeper-download@deeper.com",
       "strict_min_version": "115.0",
       "update_url": "https://github.com/AhmedEzo686/deeper-download/releases/latest/download/firefox-updates.json",
       "data_collection_permissions": {
