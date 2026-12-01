@@ -1,4 +1,4 @@
-name: Build Ezoo Download for Android
+name: Build deeper Download for Android
 
 # The Android app (android/, crates/android): a test APK as an artifact of
 # every push to the android branch.
@@ -42,7 +42,7 @@ jobs:
           key: android
       - name: cargo-ndk
         run: cargo install cargo-ndk --locked --version 4.1.2 || cargo install cargo-ndk --locked
-      - name: Engine (libezoo.so)
+      - name: Engine (libdeeper.so)
         run: |
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           echo "NDK: $ANDROID_NDK_HOME"
@@ -80,15 +80,15 @@ jobs:
       - name: Test signature
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
-          path: ~/ezoo-test.keystore
-          key: ezoo-android-test-keystore-v1
+          path: ~/deeper-test.keystore
+          key: deeper-android-test-keystore-v1
       - name: Test key
         run: |
-          if [ ! -f ~/ezoo-test.keystore ]; then
-            keytool -genkeypair -keystore ~/ezoo-test.keystore -storepass android -keypass android \
-              -alias ezoo-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Ezoo Download test build"
+          if [ ! -f ~/deeper-test.keystore ]; then
+            keytool -genkeypair -keystore ~/deeper-test.keystore -storepass android -keypass android \
+              -alias deeper-test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=deeper Download test build"
           fi
-          echo "EZOO_TEST_KEYSTORE=$HOME/ezoo-test.keystore" >> "$GITHUB_ENV"
+          echo "deeper_TEST_KEYSTORE=$HOME/deeper-test.keystore" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           gradle-version: "8.14.3"
@@ -98,7 +98,7 @@ jobs:
         id: name
         run: |
           V=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          N="EzooDownload-$V-android-test-$(git rev-parse --short HEAD).apk"
+          N="deeperDownload-$V-android-test-$(git rev-parse --short HEAD).apk"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$N"
           echo "file=$N" >> "$GITHUB_OUTPUT"
           ls -la "$N"
@@ -112,14 +112,14 @@ jobs:
         if: contains(github.event.head_commit.message, '[release]') || github.event_name == 'workflow_dispatch'
         env:
           ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
-          EZOO_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          EZOO_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          EZOO_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          deeper_RELEASE_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          deeper_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          deeper_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
         run: |
           if [ -n "$ANDROID_KEYSTORE_B64" ]; then
             echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/official.keystore"
-            export EZOO_RELEASE_KEYSTORE="$RUNNER_TEMP/official.keystore"
+            export deeper_RELEASE_KEYSTORE="$RUNNER_TEMP/official.keystore"
             KIND=official
           else
             echo "::notice::ANDROID_KEYSTORE_B64 is not set: the official build is a preview signed with the test key"
@@ -130,7 +130,7 @@ jobs:
           V=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
           mkdir -p android-release
           # one APK for every phone (64- and 32-bit inside)
-          F=EzooDownload-Android.apk
+          F=deeperDownload-Android.apk
           cp android/app/build/outputs/apk/release/app-release.apk "android-release/$F"
           H=$(sha256sum "android-release/$F" | cut -d' ' -f1)
           SIG=""
@@ -148,11 +148,11 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: contains(github.event.head_commit.message, '[release]') || github.event_name == 'workflow_dispatch'
         with:
-          name: EzooDownload-android-release
+          name: deeperDownload-android-release
           path: android-release/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: EzooDownload-android-test
+          name: deeperDownload-android-test
           path: ${{ steps.name.outputs.file }}
       # added to an existing release (nothing of it is replaced: an upload
       # of a file that is there already fails)
@@ -163,4 +163,4 @@ jobs:
           TAG: ${{ inputs.release_tag }}
         run: |
           test "$(cat android-release/KIND.txt)" = official || { echo "::error::not signed with the official key"; exit 1; }
-          gh release upload "$TAG" android-release/EzooDownload-Android.apk android-release/version-android.json --repo "${{ github.repository }}"
+          gh release upload "$TAG" android-release/deeperDownload-Android.apk android-release/version-android.json --repo "${{ github.repository }}"

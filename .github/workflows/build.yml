@@ -1,4 +1,4 @@
-name: Build Ezoo Download for Windows
+name: Build deeper Download for Windows
 
 # Every push: build and keep the result as an artifact.
 # A push to main whose commit message contains [release] also publishes a
@@ -20,7 +20,7 @@ permissions:
   contents: write
 
 jobs:
-  # Ezoo Download's own small ffmpeg (tools/ffmpeg/build.sh): built from the
+  # deeper Download's own small ffmpeg (tools/ffmpeg/build.sh): built from the
   # official sources, both checked (exact commit / SHA-256), kept in the cache
   # until the script or a version changes
   ffmpeg:
@@ -117,7 +117,7 @@ jobs:
           path: ffmpeg-legacy-out
           retention-days: 3
 
-  # Ezoo Download for Windows 7 / 8 / 8.1: one 32-bit program from the same
+  # deeper Download for Windows 7 / 8 / 8.1: one 32-bit program from the same
   # code (tools/legacy/build.sh). The setup is made by the windows job.
   legacy:
     needs: ffmpeg-legacy
@@ -168,7 +168,7 @@ jobs:
         with:
           name: legacy-stage
           path: build-cache/legacy-stage
-      - name: Check our ffmpeg (everything Ezoo Download asks of it)
+      - name: Check our ffmpeg (everything deeper Download asks of it)
         shell: pwsh
         run: |
           $ff = "ffmpeg-out/ffmpeg.exe"; $t = "ffmpeg-test"
@@ -220,7 +220,7 @@ jobs:
         run: |
           # the program can fetch this very ffmpeg.exe again when it goes
           # missing (an antivirus...), and uses it only with this SHA-256
-          $env:EZOO_FFMPEG_SHA256 = (Get-FileHash ffmpeg-out/ffmpeg.exe -Algorithm SHA256).Hash.ToLower()
+          $env:deeper_FFMPEG_SHA256 = (Get-FileHash ffmpeg-out/ffmpeg.exe -Algorithm SHA256).Hash.ToLower()
           cargo build --release
           if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
       - name: Package
@@ -244,8 +244,8 @@ jobs:
           # everything for the setup is gathered here; the result is the setup only
           $p = "build-cache/stage"
           New-Item -ItemType Directory -Force "$p/tools", "dist" | Out-Null
-          Copy-Item target/release/EzooDownload.exe $p
-          Copy-Item target/release/ezoo-host.exe $p
+          Copy-Item target/release/deeperDownload.exe $p
+          Copy-Item target/release/deeper-host.exe $p
           Copy-Item THIRD-PARTY-NOTICES.txt $p
           Copy-Item LICENSE "$p/LICENSE.txt"
           Copy-Item -Recurse extension "$p/extension"
@@ -257,34 +257,34 @@ jobs:
           $extVersion = (Get-Content extension/manifest.firefox.json -Raw | ConvertFrom-Json).version
           # Firefox keeps only add-ons signed by Mozilla; a version can be signed
           # once, so this runs for a release only
-          if ($env:IS_RELEASE -eq "true" -and $env:AMO_JWT_ISSUER -and $env:AMO_JWT_SECRET -and -not (Test-Path "extension-signed/ezoo-download-firefox-$extVersion.xpi")) {
+          if ($env:IS_RELEASE -eq "true" -and $env:AMO_JWT_ISSUER -and $env:AMO_JWT_SECRET -and -not (Test-Path "extension-signed/deeper-download-firefox-$extVersion.xpi")) {
             npx --yes web-ext@8.10.0 sign --channel=unlisted --source-dir "$p/extension-firefox" --artifacts-dir xpi-out --api-key "$env:AMO_JWT_ISSUER" --api-secret "$env:AMO_JWT_SECRET" --approval-timeout 900000
             $xpi = Get-ChildItem xpi-out -Filter *.xpi | Select-Object -First 1
             if ($xpi) {
-              Copy-Item $xpi.FullName "$p/ezoo-download-firefox.xpi"
-              Copy-Item $xpi.FullName "dist/ezoo-download-firefox.xpi"
-              $fx = "{`n  ""addons"": {`n    ""ezoo-download@ezoo-tech.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/ezoo-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
+              Copy-Item $xpi.FullName "$p/deeper-download-firefox.xpi"
+              Copy-Item $xpi.FullName "dist/deeper-download-firefox.xpi"
+              $fx = "{`n  ""addons"": {`n    ""deeper-download@deeper-tech.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeper-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
               [IO.File]::WriteAllText("$PWD/dist/firefox-updates.json", $fx)
             } else { Write-Host "::warning::the Firefox add-on was not signed" }
           } elseif ($env:IS_RELEASE -eq "true") { Write-Host "::warning::AMO_JWT_ISSUER / AMO_JWT_SECRET are not set: the Firefox add-on is not signed" }
           # an add-on of this version already signed (by hand on addons.mozilla.org)
-          $signed = "extension-signed/ezoo-download-firefox-$extVersion.xpi"
-          if (-not (Test-Path "$p/ezoo-download-firefox.xpi") -and (Test-Path $signed)) {
-            Copy-Item $signed "$p/ezoo-download-firefox.xpi"
-            Copy-Item $signed "dist/ezoo-download-firefox.xpi"
-            $fx = "{`n  ""addons"": {`n    ""ezoo-download@ezoo-tech.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/ezoo-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
+          $signed = "extension-signed/deeper-download-firefox-$extVersion.xpi"
+          if (-not (Test-Path "$p/deeper-download-firefox.xpi") -and (Test-Path $signed)) {
+            Copy-Item $signed "$p/deeper-download-firefox.xpi"
+            Copy-Item $signed "dist/deeper-download-firefox.xpi"
+            $fx = "{`n  ""addons"": {`n    ""deeper-download@deeper-tech.com"": {`n      ""updates"": [`n        { ""version"": ""$extVersion"", ""update_link"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeper-download-firefox.xpi"" }`n      ]`n    }`n  }`n}`n"
             [IO.File]::WriteAllText("$PWD/dist/firefox-updates.json", $fx)
           }
           # never an older add-on in the setup: installing it would put the
           # old add-on back into Firefox. A release without the signed add-on
           # of its own version is not published
-          if (-not (Test-Path "$p/ezoo-download-firefox.xpi") -and $env:IS_RELEASE -eq "true") {
+          if (-not (Test-Path "$p/deeper-download-firefox.xpi") -and $env:IS_RELEASE -eq "true") {
             throw "the Firefox add-on $extVersion was not signed: the release would carry no Firefox add-on"
           }
           # our own small ffmpeg (job "ffmpeg") and its licences
           Copy-Item ffmpeg-out/* "$p/tools/"
           # yt-dlp of one release, checked against that release's SHA2-256SUMS
-          $yt = Invoke-RestMethod "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest" -Headers @{ "User-Agent" = "EzooDownload-ci"; "Authorization" = "Bearer ${{ github.token }}" }
+          $yt = Invoke-RestMethod "https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest" -Headers @{ "User-Agent" = "deeperDownload-ci"; "Authorization" = "Bearer ${{ github.token }}" }
           $ytExe = $yt.assets | Where-Object { $_.name -eq "yt-dlp.exe" } | Select-Object -First 1
           $ytSums = $yt.assets | Where-Object { $_.name -eq "SHA2-256SUMS" } | Select-Object -First 1
           if (-not $ytExe -or -not $ytSums) { throw "the yt-dlp release has no yt-dlp.exe / SHA2-256SUMS" }
@@ -295,9 +295,9 @@ jobs:
           $yGot = (Get-FileHash "$p/tools/yt-dlp.exe" -Algorithm SHA256).Hash
           if (-not $yWant -or $yGot -ne $yWant.ToUpper()) { throw "yt-dlp.exe does not match its published SHA-256" }
           choco install innosetup -y --no-progress
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DMyAppVersion=$version" installer\ezoo.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DMyAppVersion=$version" installer\deeper.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
-          $hash = (Get-FileHash dist/EzooDownload-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          $hash = (Get-FileHash dist/deeperDownload-Setup.exe -Algorithm SHA256).Hash.ToLower()
           # the signature the program checks before it installs an update
           $sig = ""
           if ($env:UPDATE_SIGNING_KEY) {
@@ -306,29 +306,29 @@ jobs:
           } elseif ($env:IS_RELEASE -eq "true") {
             throw "UPDATE_SIGNING_KEY is not set: installed copies would refuse this update"
           }
-          $json = "{`n  ""version"": ""$version"",`n  ""url"": ""https://github.com/${{ github.repository }}/releases/download/v$version/EzooDownload-Setup.exe"",`n  ""sha256"": ""$hash"",`n  ""sig"": ""$sig""`n}`n"
+          $json = "{`n  ""version"": ""$version"",`n  ""url"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeperDownload-Setup.exe"",`n  ""sha256"": ""$hash"",`n  ""sig"": ""$sig""`n}`n"
           [IO.File]::WriteAllText("$PWD/dist/version.json", $json)
           Get-Content dist/version.json
           # Windows 7 / 8 / 8.1: the same setup made from the legacy job's files
           # (the same Firefox add-on), with its own signed version-legacy.json
           $lp = "build-cache/legacy-stage"
-          if (Test-Path "$p/ezoo-download-firefox.xpi") { Copy-Item "$p/ezoo-download-firefox.xpi" "$lp/" }
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DMyAppVersion=$version" "/DLegacy" "/DStage=..\$lp" installer\ezoo.iss
+          if (Test-Path "$p/deeper-download-firefox.xpi") { Copy-Item "$p/deeper-download-firefox.xpi" "$lp/" }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Q "/DMyAppVersion=$version" "/DLegacy" "/DStage=..\$lp" installer\deeper.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed (legacy)" }
-          $lhash = (Get-FileHash dist/EzooDownload-Setup-Windows-7-8-8.1.exe -Algorithm SHA256).Hash.ToLower()
+          $lhash = (Get-FileHash dist/deeperDownload-Setup-Windows-7-8-8.1.exe -Algorithm SHA256).Hash.ToLower()
           $lsig = ""
           if ($env:UPDATE_SIGNING_KEY) {
             $lsig = (cargo run --quiet --release -p swiftget-engine --example sign_update -- $version $lhash).Trim()
             if ($LASTEXITCODE -ne 0 -or $lsig.Length -ne 128) { throw "could not sign the legacy release" }
           }
-          $ljson = "{`n  ""version"": ""$version"",`n  ""url"": ""https://github.com/${{ github.repository }}/releases/download/v$version/EzooDownload-Setup-Windows-7-8-8.1.exe"",`n  ""sha256"": ""$lhash"",`n  ""sig"": ""$lsig""`n}`n"
+          $ljson = "{`n  ""version"": ""$version"",`n  ""url"": ""https://github.com/${{ github.repository }}/releases/download/v$version/deeperDownload-Setup-Windows-7-8-8.1.exe"",`n  ""sha256"": ""$lhash"",`n  ""sig"": ""$lsig""`n}`n"
           [IO.File]::WriteAllText("$PWD/dist/version-legacy.json", $ljson)
           Copy-Item "$lp/tools/ffmpeg.exe" dist/ffmpeg-x86.exe
-          Compress-Archive -Path dist/EzooDownload-Setup.exe, dist/version.json, dist/EzooDownload-Setup-Windows-7-8-8.1.exe, dist/version-legacy.json -DestinationPath EzooDownload-windows.zip -Force
+          Compress-Archive -Path dist/deeperDownload-Setup.exe, dist/version.json, dist/deeperDownload-Setup-Windows-7-8-8.1.exe, dist/version-legacy.json -DestinationPath deeperDownload-windows.zip -Force
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: EzooDownload-windows
-          path: EzooDownload-windows.zip
+          name: deeperDownload-windows
+          path: deeperDownload-windows.zip
       # a release is published only when the commit message says [release]
       # (tag v<version> is created here); the same version again is skipped
       - name: Publish release
@@ -340,13 +340,13 @@ jobs:
           gh release view "v$env:VERSION" --repo "${{ github.repository }}" *> $null
           if ($LASTEXITCODE -eq 0) { Write-Host "v$env:VERSION is already released"; exit 0 }
           Copy-Item ffmpeg-out/ffmpeg.exe dist/ffmpeg.exe
-          $files = @("dist/EzooDownload-Setup.exe", "dist/version.json", "dist/ffmpeg.exe", "dist/EzooDownload-Setup-Windows-7-8-8.1.exe", "dist/version-legacy.json", "dist/ffmpeg-x86.exe")
-          if (Test-Path dist/ezoo-download-firefox.xpi) { $files += "dist/ezoo-download-firefox.xpi", "dist/firefox-updates.json" }
+          $files = @("dist/deeperDownload-Setup.exe", "dist/version.json", "dist/ffmpeg.exe", "dist/deeperDownload-Setup-Windows-7-8-8.1.exe", "dist/version-legacy.json", "dist/ffmpeg-x86.exe")
+          if (Test-Path dist/deeper-download-firefox.xpi) { $files += "dist/deeper-download-firefox.xpi", "dist/firefox-updates.json" }
           # everyone can check their copy is the one published (an antivirus
           # warning about an unknown new file can be checked against this)
           $sums = foreach ($f in $files) { "{0}  {1}" -f (Get-FileHash $f -Algorithm SHA256).Hash.ToLower(), (Split-Path $f -Leaf) }
           [IO.File]::WriteAllText("$PWD/dist/SHA256SUMS.txt", (($sums -join "`n") + "`n"))
           $files += "dist/SHA256SUMS.txt"
-          gh release create "v$env:VERSION" @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "Ezoo Download $env:VERSION" --notes "Ezoo Download $env:VERSION" --latest
+          gh release create "v$env:VERSION" @files --repo "${{ github.repository }}" --target "${{ github.sha }}" --title "deeper Download $env:VERSION" --notes "deeper Download $env:VERSION" --latest
           if ($LASTEXITCODE -ne 0) { throw "could not create the release" }
           # older releases stay as they are (a way back, and their links keep working)
