@@ -11,7 +11,7 @@ import com.chaquo.python.android.AndroidPlatform
 import com.deeper.download.engine.Engine
 import java.io.File
 
-class deeperApp : Application() {
+class DeeperApp : Application() {
     override fun onCreate() {
         super.onCreate()
         // the app's language (the phone's, or the one picked in the settings)
