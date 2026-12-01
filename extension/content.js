@@ -3,8 +3,8 @@
 // videos inside frames (embedded players) and inside shadow DOM get their
 // own button too.
 (() => {
-  if (window.__ezooDownload) return;
-  window.__ezooDownload = true;
+  if (window.__deeperDownload) return;
+  window.__deeperDownload = true;
   const TOP = window.top === window;
 
   let items = [];
@@ -27,7 +27,7 @@
     !(panel.skipSites || []).some((s) => hostMatches(location.hostname.toLowerCase(), s));
   // a press of the user (or the same press passed on by early.js), never one a
   // page's script made up
-  const userPress = (e) => !!e && (e.isTrusted || !!(globalThis.__ezooReplayed && globalThis.__ezooReplayed.has(e)));
+  const userPress = (e) => !!e && (e.isTrusted || !!(globalThis.__deeperReplayed && globalThis.__deeperReplayed.has(e)));
   // "Don't show it on this site", and where the user put it on this site
   const SITE = location.hostname.toLowerCase();
   let noButtonHere = false;
@@ -504,7 +504,7 @@
     host.style.setProperty("--o", String(solid));
     const root = host.attachShadow({ mode: "closed" });
     // early.js keeps the page's own player from taking presses on it
-    (globalThis.__ezooRoots = globalThis.__ezooRoots || new WeakMap()).set(host, root);
+    (globalThis.__deeperRoots = globalThis.__deeperRoots || new WeakMap()).set(host, root);
     const svgNs = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(svgNs, "svg");
     svg.setAttribute("class", "ico");
@@ -715,17 +715,17 @@
   // The app is closed: offer to open it, then do what the user wanted.
   function notRunning(b, retry) {
     b.open = true;
-    renderOne(b, "Ezoo Download is not running.", true, {
-      text: "Open Ezoo Download",
+    renderOne(b, "deeper Download is not running.", true, {
+      text: "Open deeper Download",
       run: () => {
-        // the program registers "ezoo-download:" when it is installed
+        // the program registers "deeper-download:" when it is installed
         const a = document.createElement("a");
-        a.href = "ezoo-download://open";
+        a.href = "deeper-download://open";
         a.style.display = "none";
         document.documentElement.appendChild(a);
         a.click();
         a.remove();
-        renderOne(b, "Opening Ezoo Download…");
+        renderOne(b, "Opening deeper Download…");
         let tries = 0;
         const wait = setInterval(() => {
           tries++;
@@ -736,7 +736,7 @@
               retry();
             } else if (tries >= 25) {
               clearInterval(wait);
-              renderOne(b, "Ezoo Download did not start. Open it from the Start menu and try again.", true);
+              renderOne(b, "deeper Download did not start. Open it from the Start menu and try again.", true);
             }
           });
         }, 1000);
@@ -792,7 +792,7 @@
   function sendPlaylist(b) {
     chrome.runtime.sendMessage({ type: "swiftget-playlist", url: location.href }, (res) => {
       if (chrome.runtime.lastError || !res || !res.ok) return notRunning(b, () => sendPlaylist(b));
-      flashOne(b, "The playlist is open in Ezoo Download ✔", false);
+      flashOne(b, "The playlist is open in deeper Download ✔", false);
     });
   }
 
@@ -820,7 +820,7 @@
       box.appendChild(
         el("div", {
           class: "help",
-          text: "Click the button (or press Enter on it) to choose a quality. Drag it to an edge of the video: it stays there on this site. ✕ hides it for this video. Its size can be changed in the Ezoo Download add-in menu.",
+          text: "Click the button (or press Enter on it) to choose a quality. Drag it to an edge of the video: it stays there on this site. ✕ hides it for this video. Its size can be changed in the deeper Download add-in menu.",
         })
       );
       const never = el("div", { class: "act", tabindex: "0", role: "button", text: "Don't show the button on this site" });
@@ -1178,7 +1178,7 @@
         if (chrome.runtime.lastError || !res || !res.ok) notRunning(b, () => downloadPart(b, m));
         else {
           b.clipMode = false;
-          flashOne(b, `The part ${clock(clip.start)} → ${clock(clip.end)} was sent to Ezoo Download ✔`, false);
+          flashOne(b, `The part ${clock(clip.start)} → ${clock(clip.end)} was sent to deeper Download ✔`, false);
         }
       }
     );
@@ -1350,7 +1350,7 @@
       { type: "swiftget-download", item: m, title: document.title, fileName, referrer: location.href, subs: subs || null },
       (res) => {
         if (chrome.runtime.lastError || !res || !res.ok) notRunning(b, () => download(b, m, subs));
-        else flashOne(b, subs ? "Sent to Ezoo Download with its subtitles ✔" : "Sent to Ezoo Download ✔", false);
+        else flashOne(b, subs ? "Sent to deeper Download with its subtitles ✔" : "Sent to deeper Download ✔", false);
       }
     );
   }
@@ -1369,7 +1369,7 @@
     for (const b of bubbles.values()) if (!b.own && !b.loading) renderOne(b);
   }
 
-  // File links (.zip, .exe, .mp4…): a click goes straight to Ezoo Download,
+  // File links (.zip, .exe, .mp4…): a click goes straight to deeper Download,
   // so the browser never starts its own download (and never asks where to
   // save it). The rules are the program's own (Options > File Types).
   const wildcard = (pattern, text) =>
@@ -1426,7 +1426,7 @@
     (e) => {
       if (e.button !== 0 || e.defaultPrevented) return;
       const a = e.composedPath ? e.composedPath().find((n) => n && n.tagName === "A" && n.href) : null;
-      if (!a || a.dataset.ezooPass) return;
+      if (!a || a.dataset.deeperPass) return;
       const href = String(a.href);
       if (!wantedLink(e, href)) return;
       e.preventDefault();
@@ -1436,7 +1436,7 @@
           const tmp = document.createElement("a");
           tmp.href = href;
           if (a.hasAttribute("download")) tmp.setAttribute("download", a.getAttribute("download") || "");
-          tmp.dataset.ezooPass = "1";
+          tmp.dataset.deeperPass = "1";
           document.documentElement.appendChild(tmp);
           tmp.click();
           tmp.remove();
@@ -1446,7 +1446,7 @@
     false
   );
 
-  // magnet links of torrents go to Ezoo Download (Alt + click: to the browser)
+  // magnet links of torrents go to deeper Download (Alt + click: to the browser)
   addEventListener(
     "click",
     (e) => {
