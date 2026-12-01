@@ -23,7 +23,7 @@ fn main() {
         res.set("ProductName", "deeper Download");
         res.set("FileDescription", "deeper Download");
         res.set("CompanyName", "deeper");
-        res.set("LegalCopyright", "Copyright (C) 2026 Ahmed Ezzat");
+        res.set("LegalCopyright", "Copyright (C) 2026 Deeper");
         res.set("OriginalFilename", "deeperDownload.exe");
         res.set("InternalName", "deeperDownload");
         res.set("ProductVersion", version);
