@@ -5,7 +5,7 @@ name: Build deeper Download for Android
 
 on:
   push:
-    branches: [android, main]
+    branches: [android, main, branding/deeper-package-cleanup]
   workflow_dispatch:
     inputs:
       release_tag:
