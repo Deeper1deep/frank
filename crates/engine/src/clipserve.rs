@@ -66,8 +66,8 @@ fn server() -> anyhow::Result<&'static (u16, Table)> {
     let port = std_listener.local_addr()?.port();
     let table: Table = Arc::new(Mutex::new(HashMap::new()));
     let t = table.clone();
-    let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).thread_name("ezoo-clip").enable_all().build()?;
-    std::thread::Builder::new().name("ezoo-clip-server".into()).spawn(move || {
+    let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).thread_name("deeper-clip").enable_all().build()?;
+    std::thread::Builder::new().name("deeper-clip-server".into()).spawn(move || {
         rt.block_on(async move {
             let Ok(listener) = TcpListener::from_std(std_listener) else { return };
             loop {
