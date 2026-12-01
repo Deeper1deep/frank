@@ -63,7 +63,7 @@ fun AboutScreen(onBack: () -> Unit) {
 
             Spacer(Modifier.height(4.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                LinkButton("▶ YouTube", Color(0xFFE53935), Modifier.weight(1f)) { open("https://www.youtube.com/@deeper-Tech") }
+                LinkButton("▶ YouTube", Color(0xFFE53935), Modifier.weight(1f)) { open("https://www.youtube.com/@Deeper") }
                 LinkButton("f  Facebook", Color(0xFF1877F2), Modifier.weight(1f)) { open("https://www.facebook.com/profile.php?id=61558130707674") }
             }
             LinkButton("⬇ " + L.t("official_page"), Ui.Ink, Modifier.fillMaxWidth()) {
@@ -84,7 +84,7 @@ fun AboutScreen(onBack: () -> Unit) {
             ) {
                 Text("❤️ " + L.t("support_text"), color = Ui.Ink, fontWeight = FontWeight.Bold, fontSize = 15.sp, textAlign = TextAlign.Center)
                 LinkButton(L.t("support_paypal"), Color(0xFF003087), Modifier.fillMaxWidth()) {
-                    open("https://www.paypal.com/paypalme/ahmedezzat99")
+                    open("https://www.paypal.com/paypalme/Deeper")
                 }
                 LinkButton(L.t("support_instapay"), Ui.Violet, Modifier.fillMaxWidth()) {
                     open("https://ipn.eg/S/a7medek/instapay/1pmCQ7")
