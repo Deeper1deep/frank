@@ -1510,8 +1510,8 @@ msgstr "Copiar o caminho da pasta"
 msgid "Version {}"
 msgstr "Versão {}"
 
-msgid "Coded by Ahmed Ezzat"
-msgstr "Desenvolvido por Ahmed Ezzat"
+msgid "Coded by Deeper"
+msgstr "Desenvolvido por Deeper"
 
 msgid "Official download page (GitHub)"
 msgstr "Página oficial de download (GitHub)"
@@ -1519,8 +1519,8 @@ msgstr "Página oficial de download (GitHub)"
 msgid "Download Ezoo Download only from its official page."
 msgstr "Baixe o Ezoo Download só da página oficial."
 
-msgid "© Ezoo Tech – All rights reserved"
-msgstr "© Ezoo Tech – Todos os direitos reservados"
+msgid "© Deeper – All rights reserved"
+msgstr "© Deeper – Todos os direitos reservados"
 
 msgid "Like Ezoo Download? You can support its development:"
 msgstr "Gosta do Ezoo Download? Você pode apoiar o desenvolvimento:"
