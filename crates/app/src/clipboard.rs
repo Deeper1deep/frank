@@ -54,7 +54,7 @@ pub fn spawn(
     on_url: impl Fn(String) + Send + 'static,
 ) {
     std::thread::Builder::new()
-        .name("ezoo-clipboard".into())
+        .name("deeper-clipboard".into())
         .spawn(move || {
             let mut last: Option<String> = None;
             let mut copied = move || {
@@ -98,7 +98,7 @@ fn watch(copied: &mut dyn FnMut()) {
         unsafe { DefWindowProcW(hwnd, msg, wp, lp) }
     }
 
-    let class: Vec<u16> = "EzooDownloadClipboard\0".encode_utf16().collect();
+    let class: Vec<u16> = "deeperDownloadClipboard\0".encode_utf16().collect();
     // SAFETY: a window class of this program, its name living through the calls
     unsafe {
         let wc = WNDCLASSW {

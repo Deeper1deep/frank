@@ -125,7 +125,7 @@ pub(crate) fn delete_category(ui: &Ui, name: &str) {
     let mut s = ui.ctx.mgr.settings();
     let Some(c) = s.categories.iter().find(|c| c.name == name) else { return };
     if c.builtin || name == "General" {
-        message(&t("This category comes with Ezoo Download and can't be deleted (you can change its file types in Properties)."));
+        message(&t("This category comes with deeper Download and can't be deleted (you can change its file types in Properties)."));
         return;
     }
     if !ask(&tf("Delete the category “{}”?\nIts files stay where they are and move to their file type's category.", &[&name])) {
@@ -392,7 +392,7 @@ pub(crate) fn is_web_address(s: &str) -> bool {
 
 /// What the newest version brings (shown once after an automatic update).
 pub(crate) const WHATS_NEW: [&str; 4] = [
-    "Ezoo Download now has a version for Windows 7, 8 and 8.1 (32-bit and 64-bit) with everything the program does: its own setup, EzooDownload-Setup-Windows-7-8-8.1.exe.",
+    "deeper Download now has a version for Windows 7, 8 and 8.1 (32-bit and 64-bit) with everything the program does: its own setup, deeperDownload-Setup-Windows-7-8-8.1.exe.",
     "Fewer antivirus warnings: the program no longer looks at the clipboard every second. Windows tells it when something was copied, and it reads the clipboard only when watching it is turned on.",
     "The add-in works in Firefox 115 too (the last Firefox for Windows 7, 8 and 8.1), and asks once for the sites it needs when Firefox does not give them by itself.",
     "The setup no longer shows an error on its last page on Windows 7, and the setup for Windows 10 and 11 says so when it is opened on an older Windows.",
@@ -408,7 +408,7 @@ pub(crate) fn whats_new(ui: &Ui) {
     let Ok(d) = WhatsNewDialog::new() else { return };
     crate::set_theme_of(d.global::<Theme>(), &crate::Look::of(&ui.ctx.mgr.settings()));
     d.set_rtl(crate::i18n::is_arabic());
-    d.set_heading(tf("Ezoo Download was updated to version {} by itself.", &[&env!("CARGO_PKG_VERSION")]).into());
+    d.set_heading(tf("deeper Download was updated to version {} by itself.", &[&env!("CARGO_PKG_VERSION")]).into());
     let items: Vec<SharedString> = WHATS_NEW.iter().map(|l| t(l).into()).collect();
     d.set_items(ModelRc::new(VecModel::from(items)));
     d.on_open_link(|u| {
@@ -526,9 +526,9 @@ fn ask_support_when_free(ui: Ui, tries: u32) {
 }
 
 const TIPS: [&str; 14] = [
-    "Copy a download link anywhere (Ctrl+C) and Ezoo Download offers to download it.",
+    "Copy a download link anywhere (Ctrl+C) and deeper Download offers to download it.",
     "Play a video on a web page and click \"Download this video\" above it to choose the quality.",
-    "Right click a web page in Chrome or Edge and choose \"Download all links with Ezoo Download\" to pick files from the page.",
+    "Right click a web page in Chrome or Edge and choose \"Download all links with deeper Download\" to pick files from the page.",
     "Every download uses up to 32 connections. If a server is slow with many, add it to Options > Connection > Exceptions.",
     "Make a queue (Queues > New queue) and set \"1 file at the same time\" to download files one after another.",
     "The Scheduler can start a queue at night and shut down the computer when everything is finished.",
@@ -599,7 +599,7 @@ pub(crate) fn refresh_received(ui: &Ui, id: u64, url: &str, headers: RequestHead
 pub(crate) fn export_list(mgr: &Arc<Manager>, kind: &str) {
     let ef2 = kind == "ef2";
     let Some(path) = crate::winfx::file_box()
-        .set_file_name(if ef2 { "ezoo-download-list.ef2" } else { "ezoo-download-links.txt" })
+        .set_file_name(if ef2 { "deeper-download-list.ef2" } else { "deeper-download-links.txt" })
         .add_filter(if ef2 { "Download list" } else { "Text file" }, &[if ef2 { "ef2" } else { "txt" }])
         .save_file()
     else {

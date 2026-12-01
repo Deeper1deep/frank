@@ -1,7 +1,7 @@
 //! The command line: other programs and scripts hand downloads over.
 //!
 //! ```text
-//! EzooDownload.exe /d <address> [/p <folder>] [/f <file name>] [/a] [/n] [/s]
+//! deeperDownload.exe /d <address> [/p <folder>] [/f <file name>] [/a] [/n] [/s]
 //!   /d  the address to download (http, https, ftp, ftps)
 //!   /p  the folder to save it in
 //!   /f  the file name to save it under
