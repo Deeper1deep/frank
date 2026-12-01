@@ -225,7 +225,7 @@ private fun Shell(shared: String?, onSharedTaken: () -> Unit) {
             onSharedTaken()
         }
     }
-    deeperApp.engineError?.let { err ->
+    DeeperApp.engineError?.let { err ->
         LaunchedEffect(err) {
             Toast.makeText(ctx, L.t("engine_error", err), Toast.LENGTH_LONG).show()
         }
@@ -637,7 +637,7 @@ private fun SettingsScreen(onShield: () -> Unit, onAbout: () -> Unit) {
             Box(Modifier.clickable { Folders.pick(ctx) { save(dir = it) } }) {
                 SettingCard("📁", L.t("save_folder_tap"), Folders.show(st.optString("dir")))
             }
-            val default = deeperApp.downloadRoot().path
+            val default = DeeperApp.downloadRoot().path
             if (st.optString("dir") != default) {
                 Text(
                     L.t("default_folder"),
