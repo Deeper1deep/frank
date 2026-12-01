@@ -1,4 +1,4 @@
-Ezoo Download uses the following open source components.
+deeper Download uses the following open source components.
 
 Slint (user interface toolkit) - https://slint.dev
   Used under the Slint Royalty-free Desktop, Mobile, and Web Applications License 2.0.
@@ -13,9 +13,9 @@ QuickJS-NG - https://github.com/quickjs-ng/quickjs
   video needs it (yt-dlp runs YouTube's player script with it).
 
 FFmpeg - https://github.com/FFmpeg/FFmpeg
-  The ffmpeg program in the "tools" folder is Ezoo Download's own small build
+  The ffmpeg program in the "tools" folder is deeper Download's own small build
   of the unmodified FFmpeg sources (version in ffmpeg-version.txt), made with
-  tools/ffmpeg/build.sh from the Ezoo Download sources. It is licensed under
+  tools/ffmpeg/build.sh from the deeper Download sources. It is licensed under
   the GNU Lesser General Public License version 3 or later (see
   ffmpeg-LICENSE.txt in the "tools" folder).
 
@@ -28,7 +28,7 @@ OpenH264 - https://github.com/cisco/openh264
   video" (the picture of the part is made again). BSD 2-Clause License (see
   openh264-LICENSE.txt in the "tools" folder).
 
-Only in the build for Windows 7 / 8 / 8.1 (EzooDownload-Setup-Windows-7-8-8.1.exe):
+Only in the build for Windows 7 / 8 / 8.1 (deeperDownload-Setup-Windows-7-8-8.1.exe):
 
 Python - https://www.python.org
   The "tools\python" folder: Python's embeddable package for 32-bit Windows,
