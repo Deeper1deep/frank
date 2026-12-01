@@ -11,7 +11,7 @@ fn main() {
         res.set("ProductName", "deeper Download");
         res.set("FileDescription", "deeper Download browser helper");
         res.set("CompanyName", "deeper");
-        res.set("LegalCopyright", "Copyright (C) 2026 Ahmed Ezzat");
+        res.set("LegalCopyright", "Copyright (C) 2026 Deeper");
         res.set("OriginalFilename", "deeper-host.exe");
         res.set("InternalName", "deeper-host");
         res.set("ProductVersion", version);
