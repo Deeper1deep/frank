@@ -114,7 +114,7 @@ class DownloadService : Service() {
     )
 
     private fun progressNotification(active: List<Download>): Notification {
-        val b = NotificationCompat.Builder(this, deeperApp.CH_PROGRESS)
+        val b = NotificationCompat.Builder(this, DeeperApp.CH_PROGRESS)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentIntent(openApp())
             .setOngoing(true)
@@ -143,7 +143,7 @@ class DownloadService : Service() {
         val tap = if (ok) Files.openIntent(this, d.path)?.let {
             PendingIntent.getActivity(this, d.id.toInt(), it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         } else null
-        return NotificationCompat.Builder(this, deeperApp.CH_DONE)
+        return NotificationCompat.Builder(this, DeeperApp.CH_DONE)
             .setSmallIcon(R.drawable.ic_notify)
             .setContentTitle(if (ok) L.t("n_done") else L.t("n_failed"))
             .setContentText(if (ok) d.name else listOfNotNull(d.name, d.error).joinToString(" - "))
