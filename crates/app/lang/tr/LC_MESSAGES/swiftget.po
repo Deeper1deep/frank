@@ -1510,8 +1510,8 @@ msgstr "Klasör yolunu kopyala"
 msgid "Version {}"
 msgstr "Sürüm {}"
 
-msgid "Coded by Ahmed Ezzat"
-msgstr "Kodlayan: Ahmed Ezzat"
+msgid "Coded by Deeper"
+msgstr "Kodlayan: Deeper"
 
 msgid "Official download page (GitHub)"
 msgstr "Resmî indirme sayfası (GitHub)"
@@ -1519,8 +1519,8 @@ msgstr "Resmî indirme sayfası (GitHub)"
 msgid "Download Ezoo Download only from its official page."
 msgstr "Ezoo Download'ı yalnızca resmî sayfasından indirin."
 
-msgid "© Ezoo Tech – All rights reserved"
-msgstr "© Ezoo Tech – Tüm hakları saklıdır"
+msgid "© Deeper – All rights reserved"
+msgstr "© Deeper – Tüm hakları saklıdır"
 
 msgid "Like Ezoo Download? You can support its development:"
 msgstr "Ezoo Download'u beğendiniz mi? Geliştirilmesine destek olabilirsiniz:"
