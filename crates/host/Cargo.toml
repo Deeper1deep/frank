@@ -1,9 +1,9 @@
 [package]
-name = "ezoo-host"
+name = "deeper-host"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Ezoo Download – the helper the browser starts to talk to the program (no port in the browser)"
+description = "deeper Download – the helper the browser starts to talk to the program (no port in the browser)"
 
 [dependencies]
 serde_json.workspace = true
@@ -14,9 +14,9 @@ ring = "0.17"
 windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
 
 [build-dependencies]
-# version information and a manifest in ezoo-host.exe (build.rs)
+# version information and a manifest in deeper-host.exe (build.rs)
 winresource = "0.1"
 
 [[bin]]
-name = "ezoo-host"
+name = "deeper-host"
 path = "src/main.rs"

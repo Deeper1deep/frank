@@ -1,4 +1,4 @@
-//! The small helper the browser itself starts for the Ezoo Download add-in
+//! The small helper the browser itself starts for the deeper Download add-in
 //! ("native messaging"). The add-in talks to it through the browser, never
 //! over the network, so nothing the browser does about web pages reaching
 //! this computer (and no port another program or Windows keeps) can stop it.
@@ -75,7 +75,7 @@ impl Place {
             .unwrap_or(Value::Null);
         let path = |k: &str| told[k].as_str().filter(|s| !s.is_empty()).map(PathBuf::from);
         let settings = path("settings").or_else(|| {
-            std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join(r"Ezoo\EzooDownload\data\settings.json"))
+            std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join(r"deeper\deeperDownload\data\settings.json"))
         });
         Place { app: path("app"), settings }
     }
@@ -171,7 +171,7 @@ fn answer(place: &Place, msg: &Value) -> Value {
     }
 }
 
-/// Opens Ezoo Download (out of sight: the window of the download comes) and
+/// Opens deeper Download (out of sight: the window of the download comes) and
 /// waits until it answers.
 fn open_program(place: &Place) -> bool {
     // two requests at once: the program is opened once
@@ -241,11 +241,11 @@ fn call(port: u16, token: &str, method: &str, path: &str, headers: &[(String, St
     let _ = s.set_read_timeout(Some(wait));
     let _ = s.set_write_timeout(Some(Duration::from_secs(10)));
     let sign_path = path.split(['?', '#']).next().unwrap_or(path);
-    // X-Ezoo-Helper: the program's link test can say the helper works
-    let mut head = format!("{method} {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\nX-SwiftGet: 1\r\nX-Ezoo-Helper: 1\r\n");
+    // X-deeper-Helper: the program's link test can say the helper works
+    let mut head = format!("{method} {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\nX-SwiftGet: 1\r\nX-deeper-Helper: 1\r\n");
     for (k, v) in headers {
         let name_ok = !k.is_empty() && k.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
-        let ours = ["host", "connection", "content-length", "transfer-encoding", "origin", "x-swiftget", "x-ezoo-time", "x-ezoo-nonce", "x-ezoo-sig"];
+        let ours = ["host", "connection", "content-length", "transfer-encoding", "origin", "x-swiftget", "x-deeper-time", "x-deeper-nonce", "x-deeper-sig"];
         if name_ok && !ours.contains(&k.to_ascii_lowercase().as_str()) && !v.contains(['\r', '\n']) {
             head.push_str(&format!("{k}: {v}\r\n"));
         }
@@ -300,7 +300,7 @@ fn sign(token: &str, method: &str, path: &str) -> String {
     let nonce = hex(&n);
     let key = ring::hmac::Key::new(ring::hmac::HMAC_SHA256, token.as_bytes());
     let sig = hex(ring::hmac::sign(&key, format!("{method}\n{path}\n{time}\n{nonce}").as_bytes()).as_ref());
-    format!("X-Ezoo-Time: {time}\r\nX-Ezoo-Nonce: {nonce}\r\nX-Ezoo-Sig: {sig}\r\n")
+    format!("X-deeper-Time: {time}\r\nX-deeper-Nonce: {nonce}\r\nX-deeper-Sig: {sig}\r\n")
 }
 
 fn hex(b: &[u8]) -> String {

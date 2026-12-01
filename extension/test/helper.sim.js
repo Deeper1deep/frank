@@ -24,7 +24,7 @@ function load({ helper, firefox = false, granted = false }) {
   };
   if (helper) {
     chrome.runtime.connectNative = (name) => {
-      assert.strictEqual(name, "com.ezoo.download");
+      assert.strictEqual(name, "com.deeper.download");
       const msgL = [], discL = [];
       const port = {
         onMessage: { addListener: (f) => msgL.push(f) },
@@ -66,7 +66,7 @@ const run = (s, code) => vm.runInContext(code, s.ctx);
   assert.strictEqual((await r.json()).via, "helper");
   assert.ok(!s.fetched.some((u) => u.includes("127.0.0.1")), "no port at all: " + s.fetched);
   const m = s.posted.find((x) => x.path === "/config");
-  assert.strictEqual(m.headers["X-Ezoo-Id"], "abcdefghijklmnopabcdefghijklmnop");
+  assert.strictEqual(m.headers["X-deeper-Id"], "abcdefghijklmnopabcdefghijklmnop");
   assert.strictEqual(m.start, false);
   assert.strictEqual(await run(s, `appAlive()`), true);
   // a download may open a closed program

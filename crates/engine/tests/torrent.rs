@@ -101,7 +101,7 @@ async fn complete(t: &Torrents, g: &str, secs: u64) -> bool {
 
 /// A folder, a file, its .torrent, and a first session that shares it.
 async fn shared_file(tag: &str) -> Option<(std::path::PathBuf, Vec<u8>, std::path::PathBuf, Arc<Torrents>, String, u16)> {
-    let root = std::env::temp_dir().join(format!("ezoo-torrent-{tag}-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-torrent-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let seed_dir = root.join("seed");
     std::fs::create_dir_all(&seed_dir).unwrap();
@@ -280,7 +280,7 @@ fn make_multi(a: &[u8], b: &[u8], tracker: &str) -> (Vec<u8>, Vec<u8>) {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn only_the_checked_files_of_a_torrent() {
-    let root = std::env::temp_dir().join(format!("ezoo-torrent-multi-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-torrent-multi-{}", std::process::id()));
     let seed = root.join("seed");
     std::fs::create_dir_all(seed.join("pack")).unwrap();
     let a: Vec<u8> = (0..200_000u32).map(|i| (i % 251) as u8).collect();
@@ -353,7 +353,7 @@ async fn magnet_link_file_list_first() {
 /// while it runs; its magnet link can be given.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn unsafe_names_files_changed_while_running_and_its_magnet() {
-    let root = std::env::temp_dir().join(format!("ezoo-torrent-safe-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-torrent-safe-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let seed = root.join("seed");
     let a: Vec<u8> = (0..120_000u32).map(|i| (i % 249) as u8).collect();
@@ -472,7 +472,7 @@ async fn no_sharing_lets_go_and_cleans_up() {
 /// that say why.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_way_out_of_the_folder_is_refused() {
-    let root = std::env::temp_dir().join(format!("ezoo-torrent-out-{}", std::process::id()));
+    let root = std::env::temp_dir().join(format!("deeper-torrent-out-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     std::fs::create_dir_all(&root).unwrap();
     let data = vec![7u8; 1000];
