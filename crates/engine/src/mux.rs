@@ -7,11 +7,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 
 /// A helper program (ffmpeg, yt-dlp): the copy in the app's "tools"
-/// folder wins, then one next to EzooDownload.exe, then PATH.
+/// folder wins, then one next to deeperDownload.exe, then PATH.
 pub fn find_tool(name: &str) -> Option<PathBuf> {
-    // the app said where its own copy is (Android: EZOO_FFMPEG, the ffmpeg
+    // the app said where its own copy is (Android: deeper_FFMPEG, the ffmpeg
     // inside the app, set by crates/android)
-    let env_name = format!("EZOO_{}", name.to_ascii_uppercase().replace('-', "_"));
+    let env_name = format!("deeper_{}", name.to_ascii_uppercase().replace('-', "_"));
     if let Some(p) = std::env::var_os(&env_name).map(PathBuf::from).filter(|p| p.is_file()) {
         return Some(p);
     }
@@ -153,7 +153,7 @@ pub fn merge(
 }
 
 /// What to say when our ffmpeg.exe is not there (it comes with the setup).
-pub const MISSING: &str = "ffmpeg.exe is missing from the \"tools\" folder of Ezoo Download and could not be downloaded again (no internet, or an antivirus removes it): install Ezoo Download again, or allow ffmpeg.exe in the antivirus";
+pub const MISSING: &str = "ffmpeg.exe is missing from the \"tools\" folder of deeper Download and could not be downloaded again (no internet, or an antivirus removes it): install deeper Download again, or allow ffmpeg.exe in the antivirus";
 
 /// A joined stream (HLS, a .ts file) into an ordinary MP4 file: plays in
 /// every player, with seeking. Nothing is re-encoded.

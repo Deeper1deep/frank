@@ -803,7 +803,7 @@ fn cookie_file(cookies: &[BrowserCookie]) -> anyhow::Result<std::path::PathBuf> 
     for _ in 0..5 {
         let n = N.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
         let base = crate::tools::work_dir().unwrap_or_else(std::env::temp_dir);
-        let path = base.join(format!("ezoo-cookies-{}-{nanos:x}-{n}.txt", std::process::id()));
+        let path = base.join(format!("deeper-cookies-{}-{nanos:x}-{n}.txt", std::process::id()));
         match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
             Ok(mut f) => {
                 f.write_all(netscape_cookies(cookies).as_bytes())?;
@@ -915,7 +915,7 @@ fn login_wall(msg: &str) -> bool {
 
 /// The error shown when a video needs a login or an age check and no
 /// cookies of the browser help.
-pub const LOGIN_NEEDED: &str = "this video needs a login or an age check: open it once in the browser where you are signed in (with the Ezoo Download extension), then try again";
+pub const LOGIN_NEEDED: &str = "this video needs a login or an age check: open it once in the browser where you are signed in (with the deeper Download extension), then try again";
 
 fn with_cookies<T>(
     page_url: &str,
@@ -1039,7 +1039,7 @@ fn resolve_now(page_url: &str, cookies: Option<&[BrowserCookie]>, referer: Optio
     // see a file shared with the user)
     let drive = drive_file_id(page_url);
     let tool = find_tool("yt-dlp")
-        .ok_or_else(|| anyhow!("yt-dlp.exe is missing. Ezoo Download gets it by itself in a minute (internet needed), then try again"));
+        .ok_or_else(|| anyhow!("yt-dlp.exe is missing. deeper Download gets it by itself in a minute (internet needed), then try again"));
     let cookies = cookies.filter(|c| !c.is_empty());
     // a YouTube Kids address is the same video on YouTube (yt-dlp knows no
     // YouTube Kids pages)
@@ -1263,7 +1263,7 @@ fn channel_videos(url: &str) -> String {
 }
 
 fn playlist_once(url: &str, lang: &str) -> anyhow::Result<PlaylistInfo> {
-    let tool = find_tool("yt-dlp").ok_or_else(|| anyhow!("yt-dlp.exe was not found next to EzooDownload.exe"))?;
+    let tool = find_tool("yt-dlp").ok_or_else(|| anyhow!("yt-dlp.exe was not found next to deeperDownload.exe"))?;
     let json = with_cookies(url, None, |file| {
         let mut cmd = ytdlp_command(&tool);
         cmd.args(playlist_args(url, file, lang));
@@ -1355,7 +1355,7 @@ pub fn update_now() -> anyhow::Result<String> {
     let folder = crate::tools::update_folder_build_now();
     let tool = crate::tools::bundled("yt-dlp");
     let Some(tool) = tool else {
-        return if folder { Ok("yt-dlp is up to date".into()) } else { Err(anyhow!("yt-dlp.exe was not found next to EzooDownload.exe")) };
+        return if folder { Ok("yt-dlp is up to date".into()) } else { Err(anyhow!("yt-dlp.exe was not found next to deeperDownload.exe")) };
     };
     let mut cmd = ytdlp_command(&tool);
     cmd.args(["--ignore-config", "-U"]);

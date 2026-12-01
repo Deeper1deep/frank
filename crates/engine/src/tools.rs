@@ -1,6 +1,6 @@
-//! The helper programs that come with Ezoo Download: yt-dlp (finds the video
+//! The helper programs that come with deeper Download: yt-dlp (finds the video
 //! links) from its GitHub releases, and our own small ffmpeg build (joins video + audio, MP3; built by tools/ffmpeg/build.sh). They live in the "tools" folder
-//! of the install folder. Once a day, silently, Ezoo Download checks for new
+//! of the install folder. Once a day, silently, deeper Download checks for new
 //! versions and updates them, and puts them back if one went missing.
 
 use crate::http::SendOrdered;
@@ -36,7 +36,7 @@ pub fn tool_dirs() -> Vec<PathBuf> {
         v.push(dir.join("tools"));
         v.push(dir);
     }
-    if let Some(p) = directories::ProjectDirs::from("com", "Ezoo", "EzooDownload") {
+    if let Some(p) = directories::ProjectDirs::from("com", "deeper", "deeperDownload") {
         v.push(p.data_dir().join("tools"));
     }
     v
@@ -44,7 +44,7 @@ pub fn tool_dirs() -> Vec<PathBuf> {
 
 /// A folder of ours for the helpers' temporary files.
 pub fn work_dir() -> Option<PathBuf> {
-    let dir = directories::ProjectDirs::from("com", "Ezoo", "EzooDownload")?.data_dir().join("tmp");
+    let dir = directories::ProjectDirs::from("com", "deeper", "deeperDownload")?.data_dir().join("tmp");
     std::fs::create_dir_all(&dir).ok()?;
     Some(dir)
 }
@@ -84,7 +84,7 @@ fn writable_dir(name: &str) -> Option<PathBuf> {
 }
 
 fn can_write(dir: &Path) -> bool {
-    let probe = dir.join(".ezoo-write-test");
+    let probe = dir.join(".deeper-write-test");
     let ok = std::fs::write(&probe, b"x").is_ok();
     let _ = std::fs::remove_file(&probe);
     ok
@@ -356,7 +356,7 @@ fn ffmpeg_cleanup() {
     if !ours.exists() {
         return;
     }
-    if let Some(p) = directories::ProjectDirs::from("com", "Ezoo", "EzooDownload") {
+    if let Some(p) = directories::ProjectDirs::from("com", "deeper", "deeperDownload") {
         let dir = p.data_dir().join("tools");
         for f in [exe("ffmpeg"), "ffmpeg-version.txt".into(), "ffmpeg-LICENSE.txt".into()] {
             let _ = std::fs::remove_file(dir.join(f));
@@ -440,7 +440,7 @@ fn installed_js_runtime() -> Option<(&'static str, PathBuf)> {
 
 /// The SHA-256 of the ffmpeg.exe that GitHub built together with this very
 /// version (written into the program by the build; none in a home build).
-const FFMPEG_SHA256: Option<&str> = option_env!("EZOO_FFMPEG_SHA256");
+const FFMPEG_SHA256: Option<&str> = option_env!("deeper_FFMPEG_SHA256");
 
 /// ffmpeg went missing (an antivirus, a broken setup...): the copy of this
 /// release is fetched again, and used only when its SHA-256 is the one this
@@ -509,7 +509,7 @@ mod tests {
     use super::*;
     #[test]
     fn replace_a_tool() {
-        let dir = std::env::temp_dir().join(format!("ezoo-tools-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("deeper-tools-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         let target = dir.join("tool.exe");

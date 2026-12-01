@@ -169,7 +169,7 @@ mod tests {
 
     #[test]
     fn unpacks_and_refuses_names_leading_out() {
-        let dest = std::env::temp_dir().join(format!("ezoo-unzip-{}", std::process::id()));
+        let dest = std::env::temp_dir().join(format!("deeper-unzip-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dest);
         let big = vec![7u8; 100_000];
         let z = archive(&[("yt-dlp.exe", b"program", false), ("_internal/lib.dll", &big, true)]);
