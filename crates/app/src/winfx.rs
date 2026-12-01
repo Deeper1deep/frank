@@ -635,7 +635,7 @@ mod lost {
         static LOST: RefCell<HashSet<isize>> = RefCell::new(HashSet::new());
     }
 
-    // "Ezoo": our mark among the window's procedures
+    // "deeper": our mark among the window's procedures
     const ID: usize = 0x457A_6F6F;
 
     unsafe extern "system" fn proc_(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM, _id: usize, _data: usize) -> LRESULT {
